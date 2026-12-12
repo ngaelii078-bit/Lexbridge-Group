@@ -26,7 +26,7 @@ export const services: Service[] = [
     id: "nationwide-courier",
     name: "Nationwide courier",
     short: "Courier",
-    summary: "Documents and parcels moved across South Africa, supported by a national partner with 31 years of experience and access to 34 offices.",
+    summary: "Documents and parcels moved across South Africa on terms built around your volumes.",
     items: [
       "Nationwide document and parcel deliveries",
       "Business to business courier",
@@ -68,14 +68,13 @@ export const services: Service[] = [
     id: "customs",
     name: "Customs clearing and forwarding",
     short: "Customs clearing",
-    summary: "Coordinated through established customs specialists, with access to AEO-related benefits where applicable.",
+    summary: "Coordinated through established specialist partners, so the parties talk to each other.",
     items: [
       "Import customs clearance",
       "Export customs documentation",
       "Customs processing",
       "Clearing and forwarding",
       "Coordination with freight and customs specialists",
-      "Access to simplified customs processes where applicable",
     ],
   },
   {
@@ -87,7 +86,6 @@ export const services: Service[] = [
       "Dedicated vehicles",
       "Scheduled distribution",
       "Specialised transport requirements",
-      "Heavy and temperature-controlled transport",
       "Business to business movements",
       "Tailored transport arrangements",
     ],

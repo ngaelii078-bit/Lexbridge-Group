@@ -24,9 +24,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Solutions" },
-  { href: "/about", label: "About us" },
-  { href: "/strategic-value-assessment", label: "SVA" },
-  { href: "/start#inquiry-form", label: "Contact" },
+  { href: "/strategic-value-assessment", label: "The assessment" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "The people" },
 ];

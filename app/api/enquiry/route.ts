@@ -1,9 +1,5 @@
 import { enquirySchema } from "@/lib/enquiry";
 import { services } from "@/lib/content";
-import { saveCrmEnquiry } from "@/lib/crm-enquiry";
-import { deliverEnquiry, enquiryDeliveryMode } from "@/lib/enquiry-delivery";
-import { sendEnquiryEmail } from "@/lib/enquiry-email";
-import { z } from "zod";
 
 // Per-instance limiter. It slows abuse but is not shared across serverless instances,
 // so add Turnstile or a shared store before launch.
@@ -43,14 +39,9 @@ export async function POST(req: Request) {
     return reply(422, { error: "invalid", fields });
   }
 
-  const suppliedKey = req.headers.get("Idempotency-Key");
-  const requestId = suppliedKey ? z.uuid().safeParse(suppliedKey) : null;
-  if (requestId && !requestId.success) return reply(400, { error: "invalid" });
-  const id = requestId?.success ? requestId.data : crypto.randomUUID();
-
-  const { RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM, CRM_SUPABASE_URL, CRM_SUPABASE_SERVICE_ROLE_KEY, CRM_ORGANIZATION_ID } = process.env;
-  const mode = enquiryDeliveryMode(Boolean(RESEND_API_KEY && ENQUIRY_TO && ENQUIRY_FROM), [CRM_SUPABASE_URL, CRM_SUPABASE_SERVICE_ROLE_KEY, CRM_ORGANIZATION_ID], z.uuid().safeParse(CRM_ORGANIZATION_ID).success);
-  if (mode === "unavailable") return reply(503, { error: "not-connected" });
+  const { RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM } = process.env;
+  // Never report success for an enquiry that went nowhere.
+  if (!RESEND_API_KEY || !ENQUIRY_TO || !ENQUIRY_FROM) return reply(503, { error: "not-connected" });
 
   const d = parsed.data;
   const picked = services.filter((s) => d.services.includes(s.id)).map((s) => s.name);
@@ -66,24 +57,26 @@ export async function POST(req: Request) {
     d.message || "No message.",
   ].join("\n");
 
-  const notify = () => sendEnquiryEmail({
-    apiKey: RESEND_API_KEY!, from: ENQUIRY_FROM!, to: ENQUIRY_TO!, replyTo: d.email,
-    subject: d.kind === "assessment" ? "New assessment request" : d.kind === "quote" ? "New quote request" : "New strategy session request",
-    text, requestId: id,
-  });
-
-  if (mode === "email") {
-    try { await notify(); return reply(200, { ok: true }); }
-    catch { console.error("enquiry mail failed"); return reply(502, { error: "send-failed" }); }
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: ENQUIRY_FROM,
+        to: [ENQUIRY_TO],
+        reply_to: d.email,
+        subject: d.kind === "assessment" ? "New assessment request" : d.kind === "quote" ? "New quote request" : "New strategy session request",
+        text,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) {
+      console.error("enquiry mail failed", r.status);
+      return reply(502, { error: "send-failed" });
+    }
+  } catch {
+    console.error("enquiry mail failed");
+    return reply(502, { error: "send-failed" });
   }
-  const result = await deliverEnquiry(
-    () => saveCrmEnquiry({ url: CRM_SUPABASE_URL!, serviceRoleKey: CRM_SUPABASE_SERVICE_ROLE_KEY!, organizationId: CRM_ORGANIZATION_ID! }, id, d),
-    notify,
-  );
-  if (!result.saved) {
-    console.error("enquiry CRM save failed");
-    return reply(503, { error: "save-failed" });
-  }
-  if (!result.notified) console.error("enquiry saved but email notification failed");
   return reply(200, { ok: true });
 }

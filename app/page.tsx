@@ -1,75 +1,147 @@
 import Link from "next/link";
-import LogisticsInMotion from "@/components/LogisticsInMotion";
+import FreightMotion from "@/components/FreightMotion";
+import BackgroundVideo from "@/components/BackgroundVideo";
 import "./home.css";
+import "./home-sections.css";
 
-const solutions = [
-  { title: "Inbound freight", description: "Air and sea imports, coordinated from origin through customs and delivery into South Africa.", id: "international-freight", icon: "inbound" },
-  { title: "Outbound freight", description: "Export freight solutions connecting South African businesses to global destinations.", id: "international-freight", icon: "outbound" },
-  { title: "Customs clearing & forwarding", description: "Specialist support for customs clearance and the movement of imports and exports.", id: "customs", icon: "customs" },
-  { title: "International courier", description: "Documents and parcels moving across borders through established courier networks.", id: "international-courier", icon: "international" },
-  { title: "National courier", description: "Nationwide B2B, B2C and e-commerce deliveries, supported by an established network.", id: "nationwide-courier", icon: "national" },
-  { title: "Dedicated & specialist transport", description: "Transport solutions shaped around your business and its particular requirements.", id: "dedicated-transport", icon: "transport" },
+const capabilities = [
+  ["01", "Nationwide courier", "Reliable document and parcel delivery across South Africa.", "nationwide-courier"],
+  ["02", "International courier", "Connect your business to customers and partners across borders.", "international-courier"],
+  ["03", "Air, sea & customs", "Freight and clearing specialists working together for your business.", "international-freight"],
+  ["04", "Transport & warehousing", "Dedicated transport and 3PL solutions shaped around your operation.", "warehousing"],
+  ["05", "E-commerce logistics", "Connected systems, fulfilment and shipping that help you grow.", "ecommerce"],
+  ["06", "Mailroom management", "Simpler document collection, distribution and courier coordination.", "mailroom"],
 ] as const;
 
-function SolutionIcon({ type }: { type: typeof solutions[number]["icon"] }) {
-  return <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {type === "inbound" && <><path d="M7 28 32 16l25 12v25H7V28Z M12 29h40M15 34v14m8-14v14m9-14v14m9-14v14m8-14v14"/><circle cx="32" cy="11" r="4"/><path d="M32 15v2"/></>}
-    {type === "outbound" && <><path d="M6 39h52l-7 12H15L6 39ZM17 39V26h29v13M25 26V15h13v11M30 15V9h5v6M5 55c4 3 7 3 11 0s7-3 11 0 7 3 11 0 7-3 11 0 7 3 10 0"/></>}
-    {type === "customs" && <><path d="M14 7h25l11 11v15M39 7v12h11M14 7v49h23M21 27h19M21 34h15M21 41h10"/><circle cx="45" cy="46" r="11"/><path d="m40 46 3 3 6-7"/></>}
-    {type === "international" && <><circle cx="28" cy="32" r="23"/><path d="M5 32h42M28 9c-8 7-11 15-11 23s3 16 11 23M28 9c6 5 9 11 10 17M28 55c5-5 8-10 9-16M9 20h31M9 44h29"/><path d="m33 34 19-10 6 1-15 14-1 7-4 3-1-8-6-3 2-4Z"/></>}
-    {(type === "national" || type === "transport") && <><path d="M8 17h30v29H8zM38 27h10l9 10v9H38V27ZM45 28v10h12"/><circle cx="19" cy="49" r="5"/><circle cx="48" cy="49" r="5"/>{type === "national" && <path d="M4 25h15M2 32h14M5 39h9"/>}</>}
-  </svg>;
-}
-
 export default function Home() {
-  return <div className="home-experience">
-    <section className="home-hero" aria-labelledby="home-heading">
-      <div className="home-hero-image" aria-hidden="true" />
-      <div className="home-shell home-hero-content">
-        <p className="home-eyebrow">International freight. Customs clearance. Trusted partnerships.</p>
-        <h1 id="home-heading">One relationship<span>.</span><br />Every logistics solution<span>.</span></h1>
-        <p className="home-intro">Connecting South African businesses to specialist freight, forwarding, customs clearance and transport solutions.</p>
-        <p className="home-intro home-intro-secondary">The right logistics partners. Commercial advantage. Personal service. One dedicated relationship.</p>
-        <div className="home-actions">
-          <Link className="home-button home-button-gold" href="/start#inquiry-form">Book a strategy session <span aria-hidden="true">↗</span></Link>
-          <Link className="home-button home-button-outline" href="/start#inquiry-form">Discuss your requirements <span aria-hidden="true">→</span></Link>
+  return (
+    <div className="home-experience">
+      <div className="home-hero-story">
+      <section className="home-hero motion-hero" aria-labelledby="home-heading">
+        <div className="home-scene" data-freight-scene aria-hidden="true"><BackgroundVideo /></div>
+        <div className="home-hero-shade" aria-hidden="true" />
+        <FreightMotion />
+        <div className="home-shell home-hero-inner">
+          <div className="home-hero-copy" data-freight-copy>
+            <p className="home-eyebrow"><span /> Independent logistics brokerage</p>
+            <h1 id="home-heading">One relationship.<br /><em>Every logistics solution.</em></h1>
+            <p className="home-intro">The right people. The right partners. One experienced team bringing your logistics together.</p>
+            <div className="home-actions">
+              <Link className="home-button home-button-light" href="/start#inquiry-form">Book a strategy session</Link>
+              <Link className="home-button home-button-outline" href="/strategic-value-assessment">Explore the assessment</Link>
+            </div>
+          </div>
+          <div className="home-hero-bottom">
+            <p className="home-hero-caption">Built on trust.<br /><strong>Powered by purpose.</strong></p>
+            <div className="home-glass" data-freight-glass aria-label="The LexBridge advantage">
+              <div><strong>18 years</strong><span>of industry relationships</span></div>
+              <div><strong>One contact</strong><span>for your logistics network</span></div>
+              <div><strong>Independent</strong><span>advice for your business</span></div>
+            </div>
+          </div>
         </div>
+      </section>
       </div>
-    </section>
 
-    <div className="home-shell home-proof" aria-label="The LexBridge advantage">
-      <div><span className="proof-icon" aria-hidden="true">◎</span><p><strong>Trusted partnerships</strong><span>Nearly 20 years of industry relationships.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">↗</span><p><strong>Commercial advantage</strong><span>Buying power built on consolidated volumes.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">◉</span><p><strong>Direct access</strong><span>Connected to operational specialists.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">✳</span><p><strong>Personal service</strong><span>One relationship, built around your business.</span></p></div>
+      <div className="lex-sections">
+        <section className="lex-intro lex-section">
+          <div className="home-shell lex-intro-grid">
+            <div className="lex-intro-copy">
+              <p className="lex-label"><span /> A better way to do logistics</p>
+              <h2>Great logistics starts with <em>great relationships.</em></h2>
+              <p>Finding and managing the right providers takes time. We bring them together, so you can get back to what you do best: growing your business.</p>
+              <Link className="lex-link" href="/about">Get to know LexBridge</Link>
+            </div>
+            <div className="lex-network" aria-label="One relationship connecting your business with logistics specialists">
+              <svg className="lex-network-flow" viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <g className="lex-flow-routes">
+                  <path d="M300 225 C300 164 290 105 300 47" />
+                  <path d="M300 225 C225 225 155 225 76 225" />
+                  <path d="M300 225 C375 225 452 225 524 225" />
+                  <path d="M300 225 C300 297 300 350 300 402" />
+                </g>
+                <g className="lex-flow-packets">
+                  <g>
+                    <circle className="lex-flow-badge" r="18" />
+                    <g className="lex-flow-symbol" transform="translate(-10 -10) scale(.83)">
+                      <path d="M4 7 12 3l8 4v10l-8 4-8-4V7Z" /><path d="m4 7 8 4 8-4M12 11v10" />
+                    </g>
+                    <animateMotion dur="3.8s" repeatCount="indefinite" path="M300 225 C300 164 290 105 300 47" />
+                  </g>
+                  <g>
+                    <circle className="lex-flow-badge" r="18" />
+                    <g className="lex-flow-symbol" transform="translate(-10 -10) scale(.83)">
+                      <path d="M3 10 12 4l9 6v10H3V10ZM8 20v-6h8v6" />
+                    </g>
+                    <animateMotion dur="4.8s" begin="-.9s" repeatCount="indefinite" path="M300 225 C225 225 155 225 76 225" />
+                  </g>
+                  <g>
+                    <circle className="lex-flow-badge" r="18" />
+                    <g className="lex-flow-symbol" transform="translate(-10 -10) scale(.83)">
+                      <path d="M3 15h18l-2.5 4h-13L3 15ZM7 15V8h10v7M10 8V5h4v3M3 21c1 .6 2 .6 3 0s2-.6 3 0 2 .6 3 0 2-.6 3 0 2 .6 3 0 2-.6 3 0" />
+                    </g>
+                    <animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite" path="M300 225 C375 225 452 225 524 225" />
+                  </g>
+                  <g>
+                    <circle className="lex-flow-badge" r="18" />
+                    <g className="lex-flow-symbol" transform="translate(-10 -10) scale(.83)">
+                      <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" />
+                    </g>
+                    <animateMotion dur="4.5s" begin="-2.3s" repeatCount="indefinite" path="M300 225 C300 297 300 350 300 402" />
+                  </g>
+                </g>
+              </svg>
+              <div className="lex-network-orbit lex-orbit-one" aria-hidden="true" />
+              <div className="lex-network-orbit lex-orbit-two" aria-hidden="true" />
+              <span className="lex-network-node lex-node-top">Courier</span>
+              <span className="lex-network-node lex-node-left">Warehousing</span>
+              <span className="lex-network-node lex-node-right">Freight</span>
+              <span className="lex-network-node lex-node-bottom">Mailroom</span>
+              <div className="lex-network-center"><span>One connection.</span><strong>LexBridge</strong><span>More possibilities.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="lex-services lex-section" id="solutions">
+          <div className="home-shell">
+            <div className="lex-section-heading">
+              <div><p className="lex-label"><span /> Everything working together</p><h2>Big picture thinking.<br /><em>Everyday solutions.</em></h2></div>
+              <p>From your mailroom to the other side of the world, we bring the right specialists together for you.</p>
+            </div>
+            <div className="lex-service-grid">
+              {capabilities.map(([number, title, description, id]) => (
+                <Link className="lex-service-card" href={`/services#${id}`} key={id}>
+                  <div className="lex-card-top"><span className="lex-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{number === "01" ? <><path d="M4 7 12 3l8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></> : number === "02" ? <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></> : number === "03" ? <><path d="m3 14 7-2 3-8 2-1-1 8 6-1 1 1-7 4-2 5-2 1v-5l-5 1-2-2Z"/></> : number === "04" ? <><path d="M3 10 12 4l9 6v10H3V10ZM8 20v-6h8v6"/></> : number === "05" ? <><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></> : <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}</svg></span><span className="lex-card-number">LexBridge solutions</span></div>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                  <span className="lex-card-more">Explore service</span>
+                </Link>
+              ))}
+            </div>
+            <div className="lex-services-foot"><p>Not sure where to start? We’ll figure it out together.</p><Link className="lex-link" href="/services">View all services</Link></div>
+          </div>
+        </section>
+
+        <section className="lex-advantage lex-section">
+          <div className="home-shell lex-advantage-grid">
+            <div><p className="lex-label"><span /> Why LexBridge</p><h2>A partner who’s<br /><em>in your corner.</em></h2><p className="lex-advantage-lede">Good logistics is about more than moving things. It’s about having the right people by your side.</p><Link className="lex-link" href="/about">Meet the people behind LexBridge</Link><div className="lex-partner-image" role="img" aria-label="Illustration of two professionals reviewing logistics plans" /></div>
+            <div className="lex-benefits">
+              <div><span className="lex-benefit-symbol" aria-hidden="true">✓</span><div><h3>Partners chosen with care</h3><p>We connect you with proven specialists who share our commitment to service.</p></div></div>
+              <div><span className="lex-benefit-symbol" aria-hidden="true">✓</span><div><h3>Commercial advantage</h3><p>Established relationships and combined volumes help us negotiate competitive arrangements.</p></div></div>
+              <div><span className="lex-benefit-symbol" aria-hidden="true">✓</span><div><h3>One person to call</h3><p>We coordinate the moving parts, so you have one experienced point of contact.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="lex-assessment lex-section">
+          <div className="home-shell">
+            <div className="lex-assessment-card">
+              <div className="lex-assessment-pattern" aria-hidden="true" />
+              <div className="lex-assessment-copy"><p className="lex-label"><span /> Complimentary Strategic Value Assessment</p><h2>See the bigger picture.<br /><em>Find a better way forward.</em></h2><p>Let’s look at your providers, processes, spend and service together. We’ll identify opportunities to make your logistics work better for your business.</p><div className="lex-actions"><Link className="lex-button lex-button-white" href="/strategic-value-assessment">Request your assessment</Link><Link className="lex-button lex-button-outline" href="/start#inquiry-form">Book a 15-minute chat</Link></div></div>
+              <div className="lex-assessment-note"><span aria-hidden="true">✳</span><p>We start by listening.<br /><strong>No pressure. Just a conversation.</strong></p></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
-
-    <section className="home-solutions home-section" id="solutions">
-      <div className="home-shell">
-        <div className="home-section-heading"><p className="home-eyebrow">Our solutions</p><h2>End-to-end freight & logistics solutions<span>.</span></h2><p>Specialist capabilities, brought together through one dedicated relationship.</p></div>
-        <div className="home-solution-grid">
-          {solutions.map((solution) => <Link href={`/services#${solution.id}`} key={solution.title} className="home-solution-card"><SolutionIcon type={solution.icon} /><h3>{solution.title}</h3><p>{solution.description}</p><span className="home-card-link">Explore solution <span aria-hidden="true">↗</span></span></Link>)}
-        </div>
-      </div>
-    </section>
-
-    <section className="home-advantage home-section" id="advantage">
-      <div className="home-shell">
-        <div className="home-advantage-heading"><div><p className="home-eyebrow">The LexBridge difference</p><h2>More than moving goods<span>.</span><br />A partner in your corner<span>.</span></h2></div><p>We connect your business to the people, expertise and commercial opportunities that make logistics work better.</p></div>
-        <div className="home-advantage-grid">
-          <article><span>01 / Commercial advantage</span><h3>Relationships that work harder for you.</h3><p>Nearly 20 years of industry relationships and consolidated volumes help unlock competitive negotiated rates and specialist solutions.</p></article>
-          <article><span>02 / Direct access</span><h3>The right people, when it matters.</h3><p>Access operational specialists and, when needed, senior management through established partner relationships.</p></article>
-          <article><span>03 / Personal accountability</span><h3>Your business is personal to us.</h3><p>We take the time to understand your people, challenges and ambitions, and stay with you for the long term.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <LogisticsInMotion />
-
-    <section className="home-network home-section">
-      <div className="home-shell home-network-grid"><div><p className="home-eyebrow">Local knowledge. Global reach.</p><h2>Connected where it counts<span>.</span></h2><p>Our national courier partner brings 31 years of South African experience and a network of 34 offices. Across borders, established global networks and customs specialists support your operation.</p><p className="home-network-note">Where applicable, AEO-related benefits can support smoother customs processes and priority handling.</p></div><div className="home-network-stat"><strong>34</strong><span>offices across South Africa</span><div /><strong>31 <small>years</small></strong><span>of national courier partner experience</span></div></div>
-    </section>
-
-    <section className="home-cta home-section"><div className="home-shell home-cta-inner"><div><p className="home-eyebrow">Let’s talk logistics</p><h2>One conversation.<br />A world of possibilities<span>.</span></h2><p>Tell us what your business needs. We’ll bring the right people to the table.</p></div><Link href="/start#inquiry-form" className="home-button home-button-gold">Book a strategy session <span aria-hidden="true">↗</span></Link></div></section>
-  </div>;
+  );
 }

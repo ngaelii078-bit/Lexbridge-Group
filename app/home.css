@@ -1,138 +1,89 @@
-.home-experience { background: #060a0e; color: #f7f7f5; font-family: var(--font-text), Arial, sans-serif; }
-.home-experience a { text-decoration: none; }
-.home-experience :focus-visible { outline: 3px solid #f6b447; outline-offset: 4px; }
+.home-experience { background: #f5fbff; color: #082048; font-family: var(--font-text), Arial, sans-serif; }
 .home-experience h1, .home-experience h2, .home-experience h3 { font-family: var(--font-text), Arial, sans-serif; }
-.home-shell { width: min(91%, 1440px); margin-inline: auto; }
-.home-hero { min-height: 610px; position: relative; isolation: isolate; display: flex; align-items: center; background: #07111b; }
-.home-hero-image { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #04090f 0%, rgba(4,9,15,.93) 24%, rgba(4,9,15,.52) 54%, rgba(4,9,15,.08) 100%), linear-gradient(0deg, #060a0e 0%, transparent 30%), url('/hero/daylight-truck.png') center 55% / cover no-repeat; }
-.home-hero-content { padding-block: 5rem 8rem; }
-.home-eyebrow { color: #f4b13d; font-size: .78rem; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
-.home-hero h1 { max-width: 850px; margin-top: 1.2rem; font-size: clamp(3.1rem, 5.4vw, 5.5rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 700; }
-.home-hero h1 span, .home-experience h2 span { color: #f7b448; }
-.home-intro { max-width: 36rem; margin-top: 1.5rem; font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.6; color: #f0f1f1; }
-.home-intro-secondary { max-width: 40rem; margin-top: .9rem; color: #d4d9dd; }
+.home-experience a { text-decoration: none; }
+.home-experience :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.home-shell { width: min(100% - 9%, 1440px); margin-inline: auto; }
+.home-hero { position: relative; min-height: min(850px, calc(100svh - var(--header))); background: #cbeafb; isolation: isolate; overflow: clip; }
+.home-scene { position: absolute; inset: 0; z-index: -3; background: #142b3d; overflow: hidden; }
+.home-background-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.home-hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(223,244,255,.86) 0%, rgba(223,244,255,.38) 55%, rgba(10,49,78,.08) 100%), linear-gradient(0deg, rgba(10,49,78,.30), transparent 32%); pointer-events: none; }
+.home-hero-inner { min-height: min(850px, calc(100svh - var(--header))); display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(3rem, 7vh, 5rem) 2rem; gap: 3rem; }
+.home-hero-copy { max-width: 720px; padding: clamp(1.7rem, 3.2vw, 3.2rem); color: #082048; border-radius: 1.5rem; background: rgba(249,253,255,.88); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 24px 80px rgba(22,73,110,.15); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.home-eyebrow, .home-kicker { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.home-eyebrow { display: flex; align-items: center; gap: .65rem; color: #082048; }
+.home-eyebrow span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--orange); }
+.home-hero h1 { margin-top: 1.2rem; font-size: clamp(2.8rem, 5.3vw, 5.6rem); line-height: 1.04; font-weight: 650; letter-spacing: -.055em; }
+.home-hero h1 em { color: var(--brand-blue); font-style: normal; }
+.home-intro { max-width: 31rem; margin-top: 1.25rem; color: #35566e; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.65; }
 .home-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-.home-button { min-height: 3.4rem; display: inline-flex; align-items: center; justify-content: center; gap: 1.5rem; padding: .85rem 1.3rem; border: 1px solid transparent; border-radius: 5px; font-size: .82rem; font-weight: 750; line-height: 1.3; text-transform: uppercase; letter-spacing: .025em; transition: background .2s, border-color .2s, color .2s; }
-.home-button span { font-size: 1.1rem; }
-.home-button-gold { color: #101419 !important; background: #f5b348; border-color: #f5b348; }
-.home-button-gold:hover { background: #ffd387; border-color: #ffd387; }
-.home-button-outline { color: #fff; border-color: #e2e8eb; background: rgba(5,10,15,.35); }
-.home-button-outline:hover { background: #fff; color: #08111a; }
-.home-proof { position: relative; margin-top: -4rem; display: grid; grid-template-columns: repeat(4, 1fr); padding: 1.35rem .8rem; background: linear-gradient(125deg, #151c23, #0d1217); border: 1px solid #39414a; border-radius: 9px; box-shadow: 0 20px 50px #0006; }
-.home-proof > div { display: flex; align-items: center; gap: 1.1rem; padding: .2rem 1.4rem; }
-.home-proof > div + div { border-left: 1px solid #3b4148; }
-.proof-icon { color: #f7b448; font-size: 2.4rem; line-height: 1; }
-.home-proof p { display: grid; gap: .4rem; }
-.home-proof strong { font-size: .92rem; line-height: 1.3; }
-.home-proof p span { color: #c4cbd0; font-size: .8rem; line-height: 1.5; }
-.home-section { padding-block: clamp(5rem, 8vw, 8rem); }
-.home-section h2 { font-size: clamp(2.2rem, 4vw, 4.1rem); letter-spacing: -.045em; line-height: 1.08; font-weight: 650; }
-.home-solutions { background: radial-gradient(ellipse at top, #151e27 0%, #070b0f 64%); }
-.home-section-heading { text-align: center; }
-.home-section-heading h2 { margin-top: .8rem; }
-.home-section-heading > p:last-child { color: #aeb9c1; margin: 1rem auto 0; max-width: 40rem; }
-.home-solution-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .7rem; margin-top: 3rem; }
-.home-solution-card { min-width: 0; min-height: 19rem; padding: 1.6rem 1.1rem; display: flex; align-items: center; flex-direction: column; text-align: center; border: 1px solid #3b444e; border-radius: 9px; background: linear-gradient(145deg, #171e25, #0b1015); transition: transform .2s, border-color .2s, background .2s; }
-.home-solution-card:hover { transform: translateY(-4px); border-color: #f4b13d; background: #18212a; }
-.home-solution-card svg { width: 3.8rem; height: 3.8rem; color: #f4b13d; margin-bottom: 1.25rem; }
-.home-solution-card h3 { font-size: 1.05rem; line-height: 1.25; font-weight: 700; }
-.home-solution-card p { color: #c3cbd0; font-size: .83rem; line-height: 1.55; margin-top: .9rem; }
-.home-card-link { color: #f4b13d; font-size: .75rem; font-weight: 700; margin-top: auto; padding-top: 1.2rem; }
-.home-advantage { background: #e9e9e4; color: #101d27; }
-.home-advantage-heading { display: flex; align-items: end; justify-content: space-between; gap: 3rem; }
-.home-advantage-heading > p { max-width: 24rem; line-height: 1.7; color: #58646b; }
-.home-advantage .home-eyebrow { color: #976315; margin-bottom: 1rem; }
-.home-advantage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 4rem; }
-.home-advantage-grid article { border-top: 1px solid #b9c0c0; padding-top: 1.4rem; }
-.home-advantage-grid article > span { color: #9b671c; font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
-.home-advantage-grid h3 { max-width: 19rem; margin-top: 1.25rem; font-size: 1.5rem; line-height: 1.2; }
-.home-advantage-grid p { max-width: 23rem; color: #536169; line-height: 1.7; margin-top: .9rem; font-size: .95rem; }
-.home-network { background: #0b151e; }
-.home-network-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
-.home-network h2 { margin-top: 1rem; }
-.home-network-grid > div:first-child > p:not(.home-eyebrow) { max-width: 40rem; color: #c1cbd0; line-height: 1.75; margin-top: 1.5rem; }
-.home-network-grid > div:first-child > p.home-network-note { color: #9baab2; font-size: .85rem; }
-.home-network-stat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem 1.5rem; padding: 2.5rem; border: 1px solid #35424b; border-radius: 8px; background: #111f29; }
-.home-network-stat strong { color: #f4b13d; font-size: 3.5rem; line-height: 1; letter-spacing: -.05em; }
-.home-network-stat strong small { font-size: 1rem; letter-spacing: 0; }
-.home-network-stat span { color: #d3dce0; font-size: .9rem; }
-.home-network-stat div { height: 1px; background: #394650; grid-column: 1 / -1; margin-block: .5rem; }
-.home-cta { background: linear-gradient(110deg, #121d25, #27303a); }
-.home-cta-inner { display: flex; justify-content: space-between; gap: 3rem; align-items: end; }
-.home-cta h2 { margin-top: 1rem; }.home-cta p:not(.home-eyebrow) { margin-top: 1.3rem; color: #bec9ce; }
-@media (max-width: 1100px) { .home-solution-grid { grid-template-columns: repeat(3, 1fr); }.home-solution-card { min-height: 17rem; }.home-proof > div { padding-inline: .8rem; } }
-@media (max-width: 760px) { .home-hero { min-height: 650px; align-items: start; }.home-hero-image { background: linear-gradient(90deg, rgba(4,9,15,.95), rgba(4,9,15,.48)), linear-gradient(0deg, #060a0e 0%, transparent 45%), url('/hero/daylight-truck.png') 62% center / cover no-repeat; }.home-hero-content { padding-block: 4rem 8rem; }.home-hero h1 { font-size: clamp(2.8rem, 9vw, 4.5rem); }.home-proof { grid-template-columns: 1fr 1fr; gap: 0; }.home-proof > div { padding: 1rem; }.home-proof > div:nth-child(3) { border-left: 0; border-top: 1px solid #3b4148; }.home-proof > div:nth-child(4) { border-top: 1px solid #3b4148; }.home-advantage-heading, .home-cta-inner { display: block; }.home-advantage-heading > p { margin-top: 1.5rem; }.home-advantage-grid { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }.home-network-grid { grid-template-columns: 1fr; gap: 2rem; }.home-cta-inner .home-button { margin-top: 2rem; } }
-@media (max-width: 520px) { .home-shell { width: calc(100% - 2.5rem); }.home-hero h1 { font-size: clamp(2.6rem, 10vw, 3.6rem); }.home-actions { flex-direction: column; align-items: stretch; }.home-proof { margin-top: -3rem; }.home-proof > div { display: block; padding: .9rem .7rem; }.proof-icon { display: block; font-size: 1.8rem; margin-bottom: .5rem; }.home-proof strong { font-size: .8rem; }.home-proof p span { font-size: .72rem; }.home-solution-grid { grid-template-columns: repeat(2, 1fr); }.home-solution-card { padding: 1.3rem .75rem; min-height: 18rem; }.home-solution-card h3 { font-size: .92rem; }.home-solution-card p { font-size: .78rem; }.home-network-stat { padding: 1.6rem; }.home-network-stat strong { font-size: 2.8rem; } }
-
-/* Return to the original airy blue, white and navy palette. */
-.home-experience { background: var(--chalk); color: var(--navy); }
-.home-experience :focus-visible { outline-color: var(--orange); }
-.home-hero { background: #dceff8; }
-.home-hero-image { background-image: linear-gradient(90deg, rgba(237,249,255,.97) 0%, rgba(237,249,255,.92) 32%, rgba(237,249,255,.48) 60%, rgba(237,249,255,.08) 100%), linear-gradient(0deg, rgba(223,244,255,.65), transparent 35%), url('/hero/daylight-truck.png'); }
-.home-eyebrow { color: #126b98; }
-.home-hero h1 span, .home-experience h2 span { color: var(--brand-blue); }
-.home-intro, .home-intro-secondary { color: #35566e; }
-.home-button-gold { color: #fff !important; background: var(--navy); border-color: var(--navy); }
-.home-button-gold:hover { background: var(--brand-blue); border-color: var(--brand-blue); }
-.home-button-outline { color: var(--navy); border-color: #8ab4d0; background: rgba(255,255,255,.78); }
-.home-button-outline:hover { background: #dceffb; color: var(--navy); }
-.home-proof { color: var(--navy); background: rgba(255,255,255,.96); border-color: #d3e8f1; box-shadow: 0 18px 55px rgba(13,67,101,.12); }
-.home-proof > div + div { border-left-color: #cde4f0; }
-.proof-icon { color: var(--orange); }
-.home-proof p span { color: #42677e; }
-.home-solutions { background: #f5fbff; }
-.home-section-heading > p:last-child { color: #527184; }
-.home-solution-card { background: #fff; border-color: #d6e8f1; box-shadow: 0 12px 32px rgba(18,80,115,.06); }
-.home-solution-card:hover { background: #f7fcff; border-color: #82b8d2; }
-.home-solution-card svg, .home-card-link { color: #1679a8; }
-.home-solution-card p { color: #4c6879; }
-.home-advantage { background: #eaf7fe; color: var(--navy); }
-.home-advantage-heading > p, .home-advantage-grid p { color: #46677a; }
-.home-advantage .home-eyebrow, .home-advantage-grid article > span { color: #126b98; }
-.home-advantage-grid article { border-top-color: #b5d7e8; }
-.home-network { background: #fff; }
-.home-network-grid > div:first-child > p:not(.home-eyebrow), .home-network-grid > div:first-child > p.home-network-note { color: #46677a; }
-.home-network-stat { border-color: #cfe6f2; background: #eaf7fe; }
-.home-network-stat strong { color: var(--brand-blue); }
-.home-network-stat span { color: #35566e; }
-.home-network-stat div { background: #c5dfea; }
-.home-cta { background: #e7f4fa; }
-.home-cta p:not(.home-eyebrow) { color: #46677a; }
-@media (max-width: 760px) {
-  .home-hero-image { background-image: linear-gradient(90deg, rgba(237,249,255,.97), rgba(237,249,255,.65)), linear-gradient(0deg, rgba(223,244,255,.7), transparent 45%), url('/hero/daylight-truck.png'); }
-  .home-proof > div:nth-child(3), .home-proof > div:nth-child(4) { border-top-color: #cde4f0; }
+.home-button { display: inline-flex; justify-content: center; align-items: center; min-height: 3.4rem; padding: .85rem 1.35rem; border: 1px solid transparent; border-radius: 999px; font-size: .95rem; line-height: 1.25; font-weight: 700; transition: background .2s, color .2s, border-color .2s; }
+.home-button-light { background: #f5f4ef; color: #0a1720 !important; }
+.home-button-light:hover { background: #ff8a2b; }
+.home-button-outline { color: #082048; border-color: #8ab4d0; background: rgba(255,255,255,.78); }
+.home-button-outline:hover { background: #dceffb; color: #082048; }
+.home-hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+.home-hero-caption { color: white; font-size: .9rem; line-height: 1.5; text-shadow: 0 1px 8px rgba(0,35,60,.8); }
+.home-hero-caption strong { color: white; font-weight: 600; }
+.home-glass { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 670px; width: 65%; color: #0b3555; background: rgba(247,252,255,.9); border: 1px solid rgba(255,255,255,.8); border-radius: 1rem; box-shadow: 0 18px 55px rgba(13,67,101,.18); backdrop-filter: blur(20px) saturate(135%); -webkit-backdrop-filter: blur(20px) saturate(135%); }
+.home-glass div { display: grid; gap: .28rem; padding: 1.3rem 1.5rem; }
+.home-glass div + div { border-left: 1px solid #cde4f0; }
+.home-glass strong { font-size: .95rem; font-weight: 700; }
+.home-glass span { font-size: .82rem; color: #42677e; }
+.home-section { padding-block: clamp(5rem, 9vw, 9rem); }
+.home-kicker { color: #a6c2d0; margin-bottom: 1.6rem; }
+.home-introduction { background: #f0f1ed; color: #11232d; }
+.home-introduction .home-kicker { color: #526a76; }
+.home-intro-grid { display: grid; grid-template-columns: 1fr 3fr; gap: 3rem; }
+.home-experience h2 { font-size: clamp(2.2rem, 4.1vw, 4.5rem); letter-spacing: -.045em; line-height: 1.08; font-weight: 600; }
+.home-introduction h2 span { color: #74858c; }
+.home-intro-text { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; max-width: 960px; margin-top: 2.5rem; color: #4b5c63; }
+.home-intro-text p, .home-section-head > p, .home-assessment-inner > div > p:not(.home-kicker) { font-size: 1rem; line-height: 1.75; }
+.home-text-link { display: inline-flex; gap: 1.5rem; align-items: center; padding-bottom: .55rem; margin-top: 2rem; border-bottom: 1px solid currentColor; font-weight: 700; font-size: .9rem; }
+.home-text-link:hover { opacity: .7; }
+.home-section-head { display: flex; justify-content: space-between; align-items: end; gap: 3rem; }
+.home-section-head > p { max-width: 27rem; color: #a7bac4; }
+.home-services h2 span, .home-advantage h2 span, .home-assessment h2 span { color: #9aaeb9; }
+.home-service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin-top: 4rem; }
+.home-service-card { min-height: 16rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #1d3442, #10232f); border: 1px solid rgba(207,226,233,.12); }
+.home-card-number { font-size: .75rem; color: #9bb0bc; }
+.home-service-card h3 { font-size: 1.2rem; line-height: 1.2; font-weight: 600; }
+.home-service-card p { color: #aec0c8; font-size: .9rem; margin-top: .8rem; line-height: 1.6; }
+.home-advantage { background: #10242f; }
+.home-advantage-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(3rem, 8vw, 8rem); }
+.home-advantage-list > div { padding: 1.4rem 0; border-top: 1px solid rgba(219,234,239,.2); }
+.home-advantage-list > div:first-child { padding-top: 0; border-top: 0; }
+.home-advantage-list h3 { font-size: 1.1rem; font-weight: 600; }
+.home-advantage-list p { max-width: 30rem; color: #b4c4cb; margin-top: .55rem; font-size: .95rem; }
+.home-assessment { background: #1c3644; }
+.home-assessment-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: end; padding-block: clamp(5rem, 8vw, 8rem); }
+.home-assessment-inner > div > p:not(.home-kicker) { max-width: 29rem; color: #d1dce0; margin-bottom: 1.8rem; }
+@media (max-width: 850px) {
+  .home-hero, .home-hero-inner { min-height: 720px; }
+  .home-hero-inner { padding-top: 6rem; }
+  .home-glass { width: 80%; }
+  .home-intro-grid { grid-template-columns: 1fr; gap: 0; }
+  .home-service-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-advantage-grid, .home-assessment-inner { grid-template-columns: 1fr; gap: 2.5rem; }
 }
-
-/* Phone layout: keep the message legible and give the truck its own space. */
-@media (max-width: 520px) {
-  .home-shell { width: calc(100% - 2rem); }
-  .home-hero { min-height: 0; }
-  .home-hero-image {
-    background-color: #edf9ff;
-    background-image: linear-gradient(180deg, #edf9ff 0%, rgba(237,249,255,.15) 28%, rgba(237,249,255,0) 75%), url('/hero/daylight-truck.png');
-    background-size: 100% 17rem, auto 17rem;
-    background-position: center bottom, 78% bottom;
-    background-repeat: no-repeat;
-  }
-  .home-hero-content { padding-block: 2.75rem 18.5rem; }
-  .home-eyebrow { font-size: .7rem; letter-spacing: .09em; }
-  .home-hero h1 { font-size: clamp(2.35rem, 10vw, 3.25rem); line-height: 1.04; margin-top: .85rem; }
-  .home-intro { margin-top: 1rem; font-size: 1rem; line-height: 1.55; }
-  .home-intro-secondary { margin-top: .65rem; }
-  .home-actions { gap: .65rem; margin-top: 1.4rem; }
-  .home-button { min-height: 3.25rem; width: 100%; gap: .7rem; }
-  .home-proof { margin-top: -1.5rem; padding: .5rem; }
-  .home-proof > div { padding: .9rem .75rem; }
-  .home-proof strong { font-size: .85rem; }
-  .home-proof p span { font-size: .8rem; line-height: 1.45; }
-  .home-section { padding-block: 4rem; }
-  .home-section h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
-  .home-solution-grid { grid-template-columns: 1fr; gap: .7rem; margin-top: 2rem; }
-  .home-solution-card { min-height: 0; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .35rem 1rem; align-items: start; padding: 1.2rem; text-align: left; }
-  .home-solution-card svg { grid-row: 1 / 4; width: 2.8rem; height: 2.8rem; margin: 0; }
-  .home-solution-card h3 { font-size: 1rem; }
-  .home-solution-card p { font-size: .9rem; line-height: 1.5; margin: 0; }
-  .home-card-link { margin: .3rem 0 0; padding: 0; font-size: .8rem; }
-  .home-advantage-grid { margin-top: 2.5rem; }
-  .home-network-stat { grid-template-columns: 6rem 1fr; }
+@media (max-width: 600px) {
+  .home-shell { width: calc(100% - 2.5rem); }
+  .home-hero-shade { background: linear-gradient(0deg, rgba(5,48,76,.45), transparent 65%), rgba(225,245,255,.14); }
+  .home-hero, .home-hero-inner { min-height: 760px; }
+  .home-hero-inner { padding-block: 2.2rem 5.5rem; gap: 2.5rem; }
+  .home-hero h1 { font-size: clamp(2.85rem, 10vw, 4.2rem); }
+  .home-actions { flex-direction: column; align-items: stretch; }
+  .home-hero-bottom { display: block; }
+  .home-hero-caption { display: none; }
+  .home-glass { width: 100%; }
+  .home-glass { grid-template-columns: 1fr; }
+  .home-glass div { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .8rem 1rem; }
+  .home-glass div + div { border-left: 0; border-top: 1px solid #cde4f0; }
+  .home-glass strong { font-size: .9rem; }
+  .home-glass span { max-width: 55%; font-size: .8rem; line-height: 1.4; text-align: right; }
+  .home-intro-text { grid-template-columns: 1fr; gap: 1.25rem; }
+  .home-section-head { display: block; }
+  .home-section-head > p { margin-top: 1.5rem; }
+  .home-service-grid { margin-top: 2.5rem; }
+  .home-service-card { min-height: 14rem; padding: 1rem; }
+  .home-service-card h3 { font-size: 1.05rem; }
 }

@@ -5,7 +5,7 @@ import { convictions } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "The people",
-  description: "Nearly 20 years of logistics relationships, commercial buying power and personal service for South African businesses.",
+  description: "An independent brokerage built on 18 years of industry relationships and a network of predominantly family-owned South African logistics firms.",
 };
 
 export default function About() {
@@ -15,8 +15,8 @@ export default function About() {
         <div className="wrap stack">
           <h1>The people behind the network</h1>
           <p className="lede">
-            LexBridge is built on nearly 20 years of logistics industry relationships. We bring those connections,
-            commercial buying power and personal attention together for your business.
+            LexBridge is built on about 18 years in the logistics industry and on relationships with carefully selected
+            partners, most of them family-owned and all of them chosen for how they treat their clients.
           </p>
         </div>
       </section>
@@ -44,10 +44,6 @@ export default function About() {
             <p>
               We choose solutions around your business, bringing together the right people for your requirements and
               staying involved as those requirements change.
-            </p>
-            <p>
-              Our national courier partner brings 31 years of South African industry experience and access to 34 offices
-              across the country.
             </p>
           </Reveal>
         </div>
