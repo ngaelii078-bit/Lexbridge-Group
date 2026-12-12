@@ -12,26 +12,33 @@ export default function Header() {
     if (menu.current) menu.current.open = false;
   }, [path]);
 
-  const links = nav.map((n) => (
-    <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>
-      {n.label}
-    </Link>
-  ));
+  const close = () => {
+    if (menu.current) menu.current.open = false;
+  };
+  const links = (withHome: boolean) =>
+    nav
+      .filter((n) => withHome || n.href !== "/")
+      .map((n) => (
+        <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={close}>
+          {n.label}
+        </Link>
+      ));
   return (
     <header className="site-head">
       <div className="wrap">
         <Link href="/" className="brand-lockup" aria-label="LexBridge Group, home">
-          <Image className="brand-logo" src="/lexbridge-logo.png" alt="" width={190} height={75} priority />
+          <Image className="brand-logo" src="/brand/lion-gold.webp" alt="" width={164} height={192} preload />
+          <span className="brand-name">LexBridge Group</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {links}
-          <Link href="/quote#inquiry-form" className="btn btn-primary">Get a quote now</Link>
+          {links(false)}
+          <Link href="/start#inquiry-form" className="btn btn-primary">Book a strategy session</Link>
         </nav>
         <details className="menu" ref={menu}>
           <summary><span>Menu</span><span className="menu-icon" aria-hidden="true"><i /><i /></span></summary>
           <nav aria-label="Mobile">
-            {links}
-            <Link href="/quote#inquiry-form" className="btn btn-primary">Get a quote now</Link>
+            {links(true)}
+            <Link href="/start#inquiry-form" className="btn btn-primary" onClick={close}>Book a strategy session</Link>
           </nav>
         </details>
       </div>

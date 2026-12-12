@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+/** The moving freight scene behind the home hero. It holds on its first frame when the visitor asks for less motion. */
 export default function BackgroundVideo() {
   const video = useRef<HTMLVideoElement>(null);
 
@@ -24,7 +25,7 @@ export default function BackgroundVideo() {
   }, []);
 
   return (
-    <video ref={video} className="home-background-video" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}>
+    <video ref={video} className="hero-video" poster="/hero/poster.webp" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}>
       <source src="/hero/background-video.mp4" type="video/mp4" />
     </video>
   );

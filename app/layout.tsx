@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Besley, Libre_Franklin } from "next/font/google";
+import { Albert_Sans, IM_Fell_Double_Pica, IM_Fell_English_SC } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -8,12 +8,13 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = Besley({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const text = Libre_Franklin({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const display = IM_Fell_Double_Pica({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const label = IM_Fell_English_SC({ subsets: ["latin"], weight: "400", variable: "--font-label", display: "swap" });
+const text = Albert_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Independent logistics brokerage, Gauteng`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | ${site.line}`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: site.name, locale: "en_ZA", title: site.line, description: site.description, images: ["/hero/og.jpg"] },
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   robots: process.env.NEXT_PUBLIC_SITE_URL ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#e3e8e8" };
+export const viewport: Viewport = { themeColor: "#0b1030" };
 
 const ld = {
   "@context": "https://schema.org",
@@ -35,7 +36,7 @@ const ld = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-ZA" className={`${display.variable} ${text.variable}`}>
+    <html lang="en-ZA" className={`${display.variable} ${label.variable} ${text.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <SmoothScroll>
