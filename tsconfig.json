@@ -39,6 +39,7 @@
     "node_modules",
     ".crm-preview",
     "crm-live",
-    "crm-live-backend"
+    "crm-live-backend",
+    "crm-render", "bakeoff"
   ]
 }

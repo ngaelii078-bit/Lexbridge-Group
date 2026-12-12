@@ -1,75 +1,167 @@
+import Image from "next/image";
 import Link from "next/link";
-import LogisticsInMotion from "@/components/LogisticsInMotion";
+import Count from "@/components/Count";
+import BackgroundVideo from "@/components/BackgroundVideo";
+import Hub from "@/components/Hub";
+import LeoChart from "@/components/LeoChart";
+import Reveal from "@/components/Reveal";
+import Scene from "@/components/Scene";
+import { services } from "@/lib/content";
 import "./home.css";
 
-const solutions = [
-  { title: "Inbound freight", description: "Air and sea imports, coordinated from origin through customs and delivery into South Africa.", id: "international-freight", icon: "inbound" },
-  { title: "Outbound freight", description: "Export freight solutions connecting South African businesses to global destinations.", id: "international-freight", icon: "outbound" },
-  { title: "Customs clearing & forwarding", description: "Specialist support for customs clearance and the movement of imports and exports.", id: "customs", icon: "customs" },
-  { title: "International courier", description: "Documents and parcels moving across borders through established courier networks.", id: "international-courier", icon: "international" },
-  { title: "National courier", description: "Nationwide B2B, B2C and e-commerce deliveries, supported by an established network.", id: "nationwide-courier", icon: "national" },
-  { title: "Dedicated & specialist transport", description: "Transport solutions shaped around your business and its particular requirements.", id: "dedicated-transport", icon: "transport" },
-] as const;
+const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-function SolutionIcon({ type }: { type: typeof solutions[number]["icon"] }) {
-  return <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {type === "inbound" && <><path d="M7 28 32 16l25 12v25H7V28Z M12 29h40M15 34v14m8-14v14m9-14v14m9-14v14m8-14v14"/><circle cx="32" cy="11" r="4"/><path d="M32 15v2"/></>}
-    {type === "outbound" && <><path d="M6 39h52l-7 12H15L6 39ZM17 39V26h29v13M25 26V15h13v11M30 15V9h5v6M5 55c4 3 7 3 11 0s7-3 11 0 7 3 11 0 7-3 11 0 7 3 10 0"/></>}
-    {type === "customs" && <><path d="M14 7h25l11 11v15M39 7v12h11M14 7v49h23M21 27h19M21 34h15M21 41h10"/><circle cx="45" cy="46" r="11"/><path d="m40 46 3 3 6-7"/></>}
-    {type === "international" && <><circle cx="28" cy="32" r="23"/><path d="M5 32h42M28 9c-8 7-11 15-11 23s3 16 11 23M28 9c6 5 9 11 10 17M28 55c5-5 8-10 9-16M9 20h31M9 44h29"/><path d="m33 34 19-10 6 1-15 14-1 7-4 3-1-8-6-3 2-4Z"/></>}
-    {(type === "national" || type === "transport") && <><path d="M8 17h30v29H8zM38 27h10l9 10v9H38V27ZM45 28v10h12"/><circle cx="19" cy="49" r="5"/><circle cx="48" cy="49" r="5"/>{type === "national" && <path d="M4 25h15M2 32h14M5 39h9"/>}</>}
-  </svg>;
-}
+// The three reasons, from the client's brief of 12 December 2026. One photograph and one line each.
+const reasons = [
+  {
+    title: "Commercial advantage",
+    line: "Nearly 20 years of relationships. Consolidated volumes. Negotiated rates.",
+    head: "Buying power, already built.",
+    body: "Rates and terms are negotiated on consolidated volumes, through relationships built over nearly 20 years in the industry.",
+    src: "/scenes/port.webp",
+    alt: "A container terminal at night seen from above, its cranes and stacks lit against dark water.",
+  },
+  {
+    title: "Direct access and operational support",
+    line: "Dedicated contacts. Operational specialists. Senior management.",
+    head: "The people who can move it.",
+    body: "When cargo is waiting, you reach the people handling it, and senior management when it matters. Behind them are global networks and established customs partners.",
+    src: "/scenes/apron.webp",
+    alt: "A row of aircraft on a dark apron under a line of floodlights.",
+  },
+  {
+    title: "Relationships and personal accountability",
+    line: "One person who knows your business. And answers for it.",
+    head: "Someone answers. The same someone.",
+    body: "Perhaps our most important difference. We take the time to know your people, your pressures and your plans, and we stay responsible for the outcome.",
+    src: "/scenes/desk.webp",
+    alt: "A desk lamp lighting one corner of a dark room, with a closed laptop and a pair of glasses on the desk.",
+  },
+];
+
+const aeo = ["Faster cargo clearance", "Fewer inspections", "Priority during disruptions", "Simplified processes"];
 
 export default function Home() {
-  return <div className="home-experience">
-    <section className="home-hero" aria-labelledby="home-heading">
-      <div className="home-hero-image" aria-hidden="true" />
-      <div className="home-shell home-hero-content">
-        <p className="home-eyebrow">International freight. Customs clearance. Trusted partnerships.</p>
-        <h1 id="home-heading">One relationship<span>.</span><br />Every logistics solution<span>.</span></h1>
-        <p className="home-intro">Connecting South African businesses to specialist freight, forwarding, customs clearance and transport solutions.</p>
-        <p className="home-intro home-intro-secondary">The right logistics partners. Commercial advantage. Personal service. One dedicated relationship.</p>
-        <div className="home-actions">
-          <Link className="home-button home-button-gold" href="/start#inquiry-form">Book a strategy session <span aria-hidden="true">↗</span></Link>
-          <Link className="home-button home-button-outline" href="/start#inquiry-form">Discuss your requirements <span aria-hidden="true">→</span></Link>
+  return (
+    <>
+      <section className="hero" aria-labelledby="home-heading">
+        <div className="hero-scene" aria-hidden="true"><BackgroundVideo /></div>
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <p className="label">International freight. Customs clearance. Trusted partnerships.</p>
+            <h1 id="home-heading">One Relationship.<br />Every Logistics Solution.</h1>
+            <p className="hero-sub">The right logistics partners. Commercial advantage. Personal service. One dedicated relationship.</p>
+            <p className="actions">
+              <Link className="btn btn-primary" href="/start#inquiry-form">Book a strategy session</Link>
+              <Link className="btn" href="/start#inquiry-form">Discuss your business requirements</Link>
+            </p>
+          </div>
+          <p className="small hero-fact">Nearly 20 years of industry relationships. National courier partner: 31 years, 34 offices.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div className="home-shell home-proof" aria-label="The LexBridge advantage">
-      <div><span className="proof-icon" aria-hidden="true">◎</span><p><strong>Trusted partnerships</strong><span>Nearly 20 years of industry relationships.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">↗</span><p><strong>Commercial advantage</strong><span>Buying power built on consolidated volumes.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">◉</span><p><strong>Direct access</strong><span>Connected to operational specialists.</span></p></div>
-      <div><span className="proof-icon" aria-hidden="true">✳</span><p><strong>Personal service</strong><span>One relationship, built around your business.</span></p></div>
-    </div>
-
-    <section className="home-solutions home-section" id="solutions">
-      <div className="home-shell">
-        <div className="home-section-heading"><p className="home-eyebrow">Our solutions</p><h2>End-to-end freight & logistics solutions<span>.</span></h2><p>Specialist capabilities, brought together through one dedicated relationship.</p></div>
-        <div className="home-solution-grid">
-          {solutions.map((solution) => <Link href={`/services#${solution.id}`} key={solution.title} className="home-solution-card"><SolutionIcon type={solution.icon} /><h3>{solution.title}</h3><p>{solution.description}</p><span className="home-card-link">Explore solution <span aria-hidden="true">↗</span></span></Link>)}
+      <section className="section" aria-labelledby="bridge-heading">
+        <div className="wrap split bridge">
+          <Reveal className="stack">
+            <p className="label">A better way to do logistics</p>
+            <h2 id="bridge-heading">Great logistics starts with great relationships.</h2>
+            <p className="muted">Finding and managing the right providers takes time. We bring them together, so you can get back to what you do best: growing your business.</p>
+            <p><Link className="link" href="/about">Get to know LexBridge</Link></p>
+          </Reveal>
+          <Hub />
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="home-advantage home-section" id="advantage">
-      <div className="home-shell">
-        <div className="home-advantage-heading"><div><p className="home-eyebrow">The LexBridge difference</p><h2>More than moving goods<span>.</span><br />A partner in your corner<span>.</span></h2></div><p>We connect your business to the people, expertise and commercial opportunities that make logistics work better.</p></div>
-        <div className="home-advantage-grid">
-          <article><span>01 / Commercial advantage</span><h3>Relationships that work harder for you.</h3><p>Nearly 20 years of industry relationships and consolidated volumes help unlock competitive negotiated rates and specialist solutions.</p></article>
-          <article><span>02 / Direct access</span><h3>The right people, when it matters.</h3><p>Access operational specialists and, when needed, senior management through established partner relationships.</p></article>
-          <article><span>03 / Personal accountability</span><h3>Your business is personal to us.</h3><p>We take the time to understand your people, challenges and ambitions, and stay with you for the long term.</p></article>
+      <section className="reasons" aria-labelledby="reasons-heading">
+        <div className="wrap reasons-head">
+          <Reveal className="stack">
+            <p className="label">Why LexBridge</p>
+            <h2 id="reasons-heading">We are not here to sell you a shipment.</h2>
+            <p className="lede muted">Three things you get through one relationship.</p>
+          </Reveal>
         </div>
-      </div>
-    </section>
+        {reasons.map((r, i) => (
+          <Scene className="scene" key={r.title}>
+            <figure className="scene-frame">
+              <Image src={r.src} alt={r.alt} width={1920} height={1080} sizes="100vw" />
+              <figcaption className="scene-sub">{r.line}</figcaption>
+            </figure>
+            <div className="wrap scene-note">
+              <p className="label">{numerals[i]}. {r.title}</p>
+              <div className="stack">
+                <h3>{r.head}</h3>
+                <p className="muted">{r.body}</p>
+              </div>
+            </div>
+          </Scene>
+        ))}
+      </section>
 
-    <LogisticsInMotion />
+      <section className="section band-sail" aria-labelledby="aeo-heading">
+        <div className="wrap split">
+          <Reveal className="stack">
+            <p className="label">Customs</p>
+            <h2 id="aeo-heading">The AEO advantage.</h2>
+            <p className="lede">
+              Authorised Economic Operator status is granted to customs partners with a proven compliance record. Where
+              it applies, your cargo travels on that standing.
+            </p>
+            <p className="small muted">Available through AEO-accredited partners, where applicable.</p>
+          </Reveal>
+          <Reveal>
+            <ol className="ruled aeo">
+              {aeo.map((point, i) => (
+                <li key={point}><span className="label">{numerals[i]}</span><h3>{point}</h3></li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
 
-    <section className="home-network home-section">
-      <div className="home-shell home-network-grid"><div><p className="home-eyebrow">Local knowledge. Global reach.</p><h2>Connected where it counts<span>.</span></h2><p>Our national courier partner brings 31 years of South African experience and a network of 34 offices. Across borders, established global networks and customs specialists support your operation.</p><p className="home-network-note">Where applicable, AEO-related benefits can support smoother customs processes and priority handling.</p></div><div className="home-network-stat"><strong>34</strong><span>offices across South Africa</span><div /><strong>31 <small>years</small></strong><span>of national courier partner experience</span></div></div>
-    </section>
+      <section className="section" aria-labelledby="standing-heading">
+        <div className="wrap split">
+          <Reveal className="stack">
+            <p className="label">Standing</p>
+            <h2 id="standing-heading">Nearly 20 years of industry relationships.</h2>
+            <p className="lede muted">And a national courier partner that has been doing this for longer than that.</p>
+          </Reveal>
+          <dl className="standing">
+            <div>
+              <dt><Count to={31} /> <span>years</span></dt>
+              <dd className="muted">Our national courier partner’s experience in South Africa.</dd>
+            </div>
+            <div>
+              <dt><Count to={34} /> <span>offices</span></dt>
+              <dd className="muted">That partner’s network across the country.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-    <section className="home-cta home-section"><div className="home-shell home-cta-inner"><div><p className="home-eyebrow">Let’s talk logistics</p><h2>One conversation.<br />A world of possibilities<span>.</span></h2><p>Tell us what your business needs. We’ll bring the right people to the table.</p></div><Link href="/start#inquiry-form" className="home-button home-button-gold">Book a strategy session <span aria-hidden="true">↗</span></Link></div></section>
-  </div>;
+      <section className="section band-sail" id="solutions" aria-labelledby="solutions-heading">
+        <div className="wrap">
+          <div className="leo-layout">
+            <Reveal className="stack">
+              <p className="label">Solutions</p>
+              <h2 id="solutions-heading">Every logistics solution. One person to call.</h2>
+              <p className="muted">Each star is a specialist desk. Regulus, the brightest, is the one you call.</p>
+            </Reveal>
+            <LeoChart />
+          </div>
+          <ol className="catalogue">
+            {services.map((s, i) => (
+              <li key={s.id}>
+                <Link href={`/services#${s.id}`}>
+                  <span className="label">{numerals[i]}</span>
+                  <span className="catalogue-name">{s.name}</span>
+                  <span className="catalogue-go" aria-hidden="true">→</span>
+                  <span className="small muted catalogue-sum">{s.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
+  );
 }
