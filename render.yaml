@@ -1,0 +1,36 @@
+# LexBridge CRM on Render: one web service and one Postgres database.
+#
+# Both use the free plan so that applying this Blueprint costs nothing.
+# A free Render Postgres database expires 30 days after it is created and has
+# no backups. Move the database to a paid plan before storing real customer data.
+
+databases:
+  - name: lexbridge-crm-db
+    plan: free
+    region: frankfurt
+    databaseName: lexbridge_crm
+    ipAllowList: [] # private network only: the database is not reachable from the internet
+
+services:
+  - type: web
+    name: lexbridge-crm
+    runtime: node
+    plan: free
+    region: frankfurt # must match the database region to use the private network
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lexbridge-crm-db
+          property: connectionString
+      # First administrator. Render asks for these when the Blueprint is applied.
+      # The password must be at least 12 characters; it has to be changed at first sign-in.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Secret the website uses to post enquiries into the CRM inbox.
+      - key: INTAKE_TOKEN
+        generateValue: true
