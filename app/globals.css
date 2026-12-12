@@ -70,6 +70,12 @@
   .menu summary::-webkit-details-marker { display: none; }
   .menu nav { position: absolute; inset-inline: 0; top: 100%; background: #f5fbff; border-bottom: 1px solid #d2e9f4; box-shadow: 0 16px 32px rgb(15 76 106 / .12); padding: var(--s3) var(--gutter) var(--s4); display: grid; gap: var(--s2); }
   .menu nav a:not(.btn) { color: var(--navy); font-family: var(--font-text), sans-serif; font-size: 1.1rem; font-weight: 600; text-decoration: none; padding-block: .4rem; }
+  @media (max-width: 61.99rem) {
+    .menu summary { padding: .5rem .65rem; border: 1px solid #cfe3ed; border-radius: .65rem; }
+    .menu nav { max-height: calc(100svh - var(--header)); overflow-y: auto; gap: .15rem; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+    .menu nav a:not(.btn) { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid #dcecf3; }
+    .menu nav .btn { margin-top: .8rem; min-height: 3.1rem; }
+  }
 
   /* hero */
   .hero-pin { min-height: calc(100svh - var(--header)); display: grid; grid-template-rows: auto minmax(11rem, 1fr) auto; overflow: clip; }

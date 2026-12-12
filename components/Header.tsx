@@ -13,7 +13,7 @@ export default function Header() {
   }, [path]);
 
   const links = nav.map((n) => (
-    <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>
+    <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>
       {n.label}
     </Link>
   ));
@@ -25,13 +25,13 @@ export default function Header() {
         </Link>
         <nav className="site-nav" aria-label="Main">
           {links}
-          <Link href="/quote#inquiry-form" className="btn btn-primary">Get a quote now</Link>
+          <Link href="/start#inquiry-form" className="btn btn-primary">Book a strategy session</Link>
         </nav>
         <details className="menu" ref={menu}>
           <summary><span>Menu</span><span className="menu-icon" aria-hidden="true"><i /><i /></span></summary>
           <nav aria-label="Mobile">
             {links}
-            <Link href="/quote#inquiry-form" className="btn btn-primary">Get a quote now</Link>
+            <Link href="/start#inquiry-form" className="btn btn-primary">Book a strategy session</Link>
           </nav>
         </details>
       </div>

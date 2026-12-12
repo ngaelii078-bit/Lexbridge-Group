@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/content";
 import { enquirySchema } from "@/lib/enquiry";
 import { site } from "@/lib/site";
@@ -13,6 +13,7 @@ export default function EnquiryForm({ kind }: Props) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
+  const attempt = useRef<{ body: string; id: string } | null>(null);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("services");
@@ -39,16 +40,18 @@ export default function EnquiryForm({ kind }: Props) {
     setErrors({});
     setFailed(null);
     setBusy(true);
+    const body = JSON.stringify(check.data);
+    if (!attempt.current || attempt.current.body !== body) attempt.current = { body, id: crypto.randomUUID() };
     try {
       const r = await fetch("/api/enquiry", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(check.data),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.id },
+        body,
       });
       if (r.ok) return router.push(`/thank-you?for=${kind}`);
-      setFailed(r.status === 429 ? "That is a few too many attempts. Please phone us instead." : "Your request did not go through. Nothing was sent.");
+      setFailed(r.status === 429 ? "That is a few too many attempts. Please phone us instead." : "We could not confirm your request. Please try again or phone us.");
     } catch {
-      setFailed("Your request did not go through. Nothing was sent.");
+      setFailed("We could not confirm your request. Please try again or phone us.");
     }
     setBusy(false);
   }
