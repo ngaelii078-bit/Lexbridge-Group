@@ -18,16 +18,18 @@ const reasons = [
     line: "Nearly 20 years of relationships. Consolidated volumes. Negotiated rates.",
     head: "Buying power, already built.",
     body: "Rates and terms are negotiated on consolidated volumes, through relationships built over nearly 20 years in the industry.",
-    src: "/scenes/port.webp",
-    alt: "A container terminal at night seen from above, its cranes and stacks lit against dark water.",
+    src: "/scenes/harbour.webp",
+    h: 804,
+    alt: "A harbour road at dusk, with container cranes lit along the water and a flat-topped mountain against an orange sky.",
   },
   {
     title: "Direct access and operational support",
     line: "Dedicated contacts. Operational specialists. Senior management.",
     head: "The people who can move it.",
     body: "When cargo is waiting, you reach the people handling it, and senior management when it matters. Behind them are global networks and established customs partners.",
-    src: "/scenes/apron.webp",
-    alt: "A row of aircraft on a dark apron under a line of floodlights.",
+    src: "/scenes/road.webp",
+    h: 804,
+    alt: "A white articulated truck on a wet road at night, headlights on, with harbour cranes lit in the distance.",
   },
   {
     title: "Relationships and personal accountability",
@@ -35,6 +37,7 @@ const reasons = [
     head: "Someone answers. The same someone.",
     body: "Perhaps our most important difference. We take the time to know your people, your pressures and your plans, and we stay responsible for the outcome.",
     src: "/scenes/desk.webp",
+    h: 1080,
     alt: "A desk lamp lighting one corner of a dark room, with a closed laptop and a pair of glasses on the desk.",
   },
 ];
@@ -83,7 +86,7 @@ export default function Home() {
         {reasons.map((r, i) => (
           <Scene className="scene" key={r.title}>
             <figure className="scene-frame">
-              <Image src={r.src} alt={r.alt} width={1920} height={1080} sizes="100vw" />
+              <Image src={r.src} alt={r.alt} width={1920} height={r.h} sizes="100vw" />
               <figcaption className="scene-sub">{r.line}</figcaption>
             </figure>
             <div className="wrap scene-note">
