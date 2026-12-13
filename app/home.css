@@ -38,8 +38,12 @@
 }
 
 /* ---- Six solutions ---- */
-.offer-head { max-width: 44rem; margin-inline: auto; text-align: center; }
-.offer-grid { margin: var(--s5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
+.offer { padding-block: var(--s4) var(--s5); }
+.offer-head { text-align: center; }
+.offer-head > * + * { margin-top: var(--s2); }
+.offer-head .muted { max-width: 44rem; margin-inline: auto; }
+@media (min-width: 40rem) { .offer-head h2 { white-space: nowrap; } }
+.offer-grid { margin: var(--s4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
 .offer-card { height: 100%; display: grid; grid-template-columns: 3rem 1fr; gap: var(--s1) var(--s2); align-content: start; padding: var(--s3) var(--s2); border: 1px solid var(--rule); background: var(--plate); text-decoration: none; transition: border-color var(--micro) var(--ease), transform var(--micro) var(--ease); }
 .offer-card:hover { border-color: var(--gold); transform: translateY(calc(var(--s0) * -1)); }
 .offer-card svg { grid-row: 1 / span 3; width: 3rem; height: 3rem; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
