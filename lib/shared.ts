@@ -15,32 +15,8 @@ export const SERVICES = [
 
 export const serviceName = (id: string): string => SERVICES.find((service) => service.id === id)?.name ?? id;
 
-export const STATUSES = [
-  { id: "enquiry", label: "Enquiry" },
-  { id: "assessment", label: "Assessment" },
-  { id: "quoted", label: "Quoted" },
-  { id: "po-pending", label: "PO pending" },
-  { id: "won", label: "Won" },
-  { id: "lost", label: "Lost" },
-] as const;
-
-export const COLLECTIONS = ["customers", "deals"] as const;
-export type Collection = (typeof COLLECTIONS)[number];
-
 export const PASSWORD_MIN = 12;
 export const PASSWORD_MAX = 200;
-
-export type Customer = { company: string; contact: string; phone: string; email: string; notes: string };
-export type Deal = { title: string; customerId: string; service: string; status: string; notes: string };
-
-export type CrmRecord<T> = {
-  collection: Collection;
-  id: string;
-  data: T;
-  version: number;
-  createdAt: string;
-  updatedAt: string;
-};
 
 export type Role = "admin" | "member";
 export type User = { id: string; email: string; name: string; role: Role; mustChangePassword: boolean };

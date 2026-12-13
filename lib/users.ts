@@ -87,3 +87,8 @@ export async function updateUser(userId: string, changes: { active?: boolean; ro
     return toMember(updated.rows[0]);
   });
 }
+
+export async function renameUser(userId: string, name: string): Promise<void> {
+  const updated = await query("update crm_users set name = $2, updated_at = now() where id = $1", [userId, name]);
+  if (!updated.rowCount) throw new HttpError(404, "not-found");
+}

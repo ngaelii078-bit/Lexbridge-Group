@@ -1,15 +1,21 @@
-import type { Metadata } from "next";
-import "./style.css";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, DM_Sans, Manrope } from "next/font/google";
+import "./globals.css";
+
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-dm", display: "swap" });
 
 export const metadata: Metadata = {
   title: "LexBridge CRM",
-  description: "LexBridge Group customer relationship management.",
+  description: "LexBridge Group client relationship management.",
   robots: { index: false, follow: false },
 };
+export const viewport: Viewport = { themeColor: "#082048", width: "device-width", initialScale: 1 };
 
-export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-ZA" className={`${manrope.variable} ${dm.variable} ${mono.variable}`} data-shift="day" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

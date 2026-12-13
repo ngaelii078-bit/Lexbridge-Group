@@ -1,6 +1,14 @@
 # LexBridge CRM (Render)
 
-A small, private CRM for the LexBridge team: customers, enquiries, a website enquiry inbox and team accounts. It is one Next.js web service with its own sign-in and API, storing everything in one Postgres database. It needs no other service.
+The LexBridge CRM as designed in the CRM demo (Overview, Pipeline, Customers, Outreach, Schedule, Operations, Finance, Reports), with real sign-in and a shared database in place of the demo's browser-only sample data. It is one Next.js web service with its own sign-in and API, storing everything in one Postgres database. It needs no other service.
+
+## What is in it
+
+- **The demo's screens and flow.** An enquiry is added to the pipeline, moves through Enquiry, Assessment, Quoted and PO pending, and when it is won it becomes a job in Operations and a draft invoice in Finance. Customers, bookings, campaigns and the activity feed work as in the demo.
+- **One shared workspace.** Everyone who signs in sees the same data. Each change is saved to the database within a second, and other people's changes appear within 30 seconds or when the tab regains focus.
+- **Real people.** Quote owners, bookings and the activity feed carry the name of the signed-in user. Administrators add and remove people under **Team**; everyone can change their own name and password under **My account**.
+- **Website inbox.** Enquiries posted by the public website appear in the inbox. "Add to pipeline" creates the customer if needed and opens a prefilled new enquiry.
+- **An empty start.** A new deployment has no customers. An administrator can load the demo's sample data to look around ("Load sample data" in the left rail, shown while the CRM is empty) and clear it again before real use.
 
 ## Deploy on Render
 
@@ -28,7 +36,8 @@ The database schema is created automatically the first time the service starts.
 - Only people an administrator adds under **Team** can sign in. There is no sign-up page and no password-reset email: an administrator resets a password and passes on the temporary one.
 - Passwords are stored as salted scrypt hashes. Sessions last 7 days, live in an `HttpOnly` cookie, and only a hash of each session token is stored.
 - Eight failed sign-ins for one email address within 15 minutes lock that address out for the rest of the window.
-- Every record carries a version number. A save made from an out-of-date copy is refused, so two people editing the same record cannot silently overwrite each other.
+- The CRM screens are only shown to a signed-in user, and every API route checks the session again, so the data is protected even if a page is reached some other way.
+- The workspace carries a version number. A save made from an out-of-date copy is refused; the browser then fetches the newer copy, puts its own unsaved change back on top and saves again, so two people working at the same time keep both changes.
 
 ## Website enquiries
 
@@ -43,7 +52,7 @@ Content-Type: application/json
   "phone": "...", "services": ["nationwide-courier"], "message": "..." }
 ```
 
-Sending the same `id` again is safe and does not create a duplicate. The website does not call this yet: its enquiry route still targets the earlier Supabase design and needs a small change to use this endpoint.
+Sending the same `id` again is safe and does not create a duplicate. The website does not call this yet: its enquiry route needs a small change to use this endpoint.
 
 ## Run locally
 
@@ -55,8 +64,16 @@ npm install
 npm run dev
 ```
 
-`npm run test:e2e` runs the end-to-end checks against a running server with an empty database (see the top of `tests/e2e.mjs`).
+`npm run test:e2e` runs the end-to-end checks against a running server with an empty database (see the top of `tests/e2e.mjs`). It changes the administrator's password, so use a throwaway database.
+
+## How the data is stored
+
+The screens work on one workspace document (table `crm_workspace`): ten lists (deals, customers, jobs, invoices, events, activity, inbox, prospects, campaigns, replies). The browser sends only the lists that changed. This keeps the demo's behaviour intact and suits a small team; it is not built for tens of thousands of records. The server checks the shape of every save (known lists only, every entry with a unique id, 4 MB per save) but not every field inside an entry.
+
+Records made with the earlier plain screens of this app are still in the `crm_records` table. They are not shown in the new screens and were not moved across.
 
 ## Not included yet
 
-The pipeline, outreach, schedule, operations and reports screens from the CRM demo are not connected to this database. Emails (invitations, password resets, notifications), file uploads, an audit trail and data export are also not built.
+- **Sending email.** Outreach campaigns are planned and logged here, but nothing is emailed. "Start" records who is due which message. The Email and WhatsApp buttons on a customer open the message in the user's own mail app or WhatsApp.
+- **Invoicing.** Finance tracks draft, sent and paid amounts for the pipeline. It does not produce invoice documents or connect to an accounting package.
+- Emails from the CRM itself (invitations, password resets, notifications), file uploads, an audit trail beyond the activity feed, editing or deleting a single customer or quote after it is created, and backups (see the Render note above).

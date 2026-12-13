@@ -66,7 +66,14 @@ result = await anonymous.call("/api/health");
 check("health is ok", result.status === 200 && result.data?.ok === true, show(result));
 
 result = await anonymous.call("/");
-check("page loads", result.status === 200 && String(result.data).includes("LexBridge CRM"), String(result.status));
+check("the CRM sends a signed-out visitor to sign in", result.status === 307 && (result.headers.get("location") ?? "").endsWith("/login"), `${result.status} ${result.headers.get("location")}`);
+for (const path of ["/pipeline", "/customers", "/finance", "/team", "/account"]) {
+  const page = await anonymous.call(path);
+  check(`signed-out ${path} goes to sign in`, page.status === 307 && (page.headers.get("location") ?? "").endsWith("/login"), String(page.status));
+}
+result = await anonymous.call("/login");
+check("sign-in page loads", result.status === 200 && String(result.data).includes("Welcome back"), String(result.status));
+check("sign-in page holds no customer data", !String(result.data).includes("Ironwood Retail"));
 check("page sends a CSP", (result.headers.get("content-security-policy") ?? "").includes("frame-ancestors 'none'"));
 check("page forbids framing", result.headers.get("x-frame-options") === "DENY");
 check("page is not indexable", (result.headers.get("x-robots-tag") ?? "").includes("noindex"));
@@ -74,12 +81,14 @@ check("page is not indexable", (result.headers.get("x-robots-tag") ?? "").includ
 result = await anonymous.call("/api/auth/me");
 check("anonymous me has no user and setup is complete", result.status === 200 && result.data?.user === null && result.data?.needsSetup === false, show(result));
 
-for (const [method, path] of [["GET", "/api/records?collection=customers"], ["GET", "/api/enquiries"], ["GET", "/api/users"]]) {
+for (const [method, path] of [["GET", "/api/state"], ["GET", "/api/team"], ["GET", "/api/enquiries"], ["GET", "/api/users"]]) {
   result = await anonymous.call(path, { method });
   check(`anonymous ${method} ${path} is refused`, result.status === 401, show(result));
 }
-result = await anonymous.post("/api/records", { collection: "customers", id: randomUUID(), data: {}, expectedVersion: null });
+result = await anonymous.call("/api/state", { method: "PUT", body: { expectedVersion: 1, patch: { customers: [] } } });
 check("anonymous write is refused", result.status === 401, show(result));
+result = await anonymous.post("/api/state/reset", { expectedVersion: 1, data: {} });
+check("anonymous reset is refused", result.status === 401, show(result));
 
 // --- sign-in
 result = await admin.post("/api/auth/login", { email: ADMIN_EMAIL, password: "definitely-the-wrong-password" });
@@ -100,7 +109,7 @@ check("session cookie is SameSite=Lax", cookieLine.includes("samesite=lax"), adm
 check("session cookie is Secure", cookieLine.includes("secure"), admin.lastSetCookie);
 check("response never contains the password hash", !JSON.stringify(result.data).includes("scrypt"));
 
-result = await admin.call("/api/records?collection=customers");
+result = await admin.call("/api/state");
 check("data is locked until the temporary password is changed", result.status === 403 && result.data?.error === "password-change-required", show(result));
 
 result = await admin.post("/api/auth/password", { current: ADMIN_PASSWORD, next: "short" });
@@ -110,79 +119,57 @@ check("wrong current password is refused", result.status === 422 && Boolean(resu
 result = await admin.post("/api/auth/password", { current: ADMIN_PASSWORD, next: NEW_ADMIN_PASSWORD });
 check("password change succeeds", result.status === 200 && result.data?.user?.mustChangePassword === false, show(result));
 
-// --- customers
-result = await admin.call("/api/records?collection=customers");
-check("customer list starts empty", result.status === 200 && result.data?.records?.length === 0 && result.data?.hasMore === false, show(result));
+// --- the shared workspace
+const put = (client, body, headers) => client.call("/api/state", { method: "PUT", body, headers });
+const customerA = { id: "c-a", company: "Acme Freight", contact: "Thandi Nkosi", phone: "011 555 0100", email: "thandi@example.com" };
+const dealA = { id: "LQ-1001", title: "Weekly pallets to Durban", customerId: "c-a", value: 85000, status: "enquiry" };
 
-const customerId = randomUUID();
-const customer = { company: "  Acme Freight  ", contact: "Thandi M", phone: "011 555 0100", email: "Thandi@Example.com", notes: "", role: "admin" };
-result = await admin.post("/api/records", { collection: "customers", id: customerId, data: customer, expectedVersion: null });
-check("customer is created at version 1", result.status === 200 && result.data?.record?.version === 1, show(result));
-check("input is trimmed and normalised", result.data?.record?.data?.company === "Acme Freight" && result.data?.record?.data?.email === "thandi@example.com");
-check("unknown fields are dropped", result.data?.record?.data?.role === undefined);
+result = await admin.call("/api/state");
+const LISTS = ["deals", "customers", "jobs", "invoices", "events", "activity", "inbox", "prospects", "campaigns", "replies"];
+check("workspace starts empty at version 1", result.status === 200 && result.data?.version === 1 && result.data?.data?.seedDay === "" && LISTS.every((k) => Array.isArray(result.data.data[k]) && result.data.data[k].length === 0), show(result));
 
-result = await admin.post("/api/records", { collection: "customers", id: customerId, data: customer, expectedVersion: null });
-check("re-creating the same id is a conflict, not a duplicate", result.status === 409 && result.data?.error === "conflict", show(result));
+result = await put(admin, { expectedVersion: 1, patch: { customers: [customerA] } });
+check("first save moves the workspace to version 2", result.status === 200 && result.data?.version === 2, show(result));
+result = await admin.call("/api/state?v=2");
+check("nothing new is a 204", result.status === 204, String(result.status));
+result = await admin.call("/api/state?v=1");
+check("an older copy gets the saved customer", result.status === 200 && result.data?.version === 2 && result.data?.data?.customers?.[0]?.company === "Acme Freight", show(result));
 
-result = await admin.post("/api/records", { collection: "customers", id: randomUUID(), data: { company: "", contact: "x", phone: "1" }, expectedVersion: null });
-check("invalid customer is refused with field errors", result.status === 422 && Boolean(result.data?.fields?.company), show(result));
+result = await put(admin, { expectedVersion: 1, patch: { customers: [] } });
+check("a save from a stale copy is a conflict", result.status === 409 && result.data?.error === "conflict", show(result));
+result = await admin.call("/api/state");
+check("the stale save changed nothing", result.data?.version === 2 && result.data?.data?.customers?.length === 1, show(result));
 
-result = await admin.post("/api/records", { collection: "customers", id: "not-a-uuid", data: customer, expectedVersion: null });
-check("non-UUID record id is refused", result.status === 400, show(result));
+const racers = await Promise.all(["A", "B"].map((tag) => put(admin, { expectedVersion: 2, patch: { customers: [{ ...customerA, contact: `Racer ${tag}` }] } })));
+check("two simultaneous saves: exactly one wins", racers.map((r) => r.status).sort().join(",") === "200,409", racers.map((r) => r.status).join(","));
 
-result = await admin.post("/api/records", { collection: "users", id: randomUUID(), data: customer, expectedVersion: null });
-check("unknown collection is refused", result.status === 400, show(result));
+result = await put(admin, { expectedVersion: 3, patch: { deals: [dealA] } });
+check("saving one list succeeds", result.status === 200 && result.data?.version === 4, show(result));
+result = await admin.call("/api/state");
+check("saving one list leaves the others alone", result.data?.data?.deals?.length === 1 && result.data?.data?.customers?.length === 1, show(result));
 
-result = await admin.post("/api/records", { collection: "customers", id: customerId, data: { ...customer, phone: "011 555 0199" }, expectedVersion: 1 });
-check("update with the current version succeeds", result.status === 200 && result.data?.record?.version === 2, show(result));
-result = await admin.post("/api/records", { collection: "customers", id: customerId, data: { ...customer, phone: "000" }, expectedVersion: 1 });
-check("update from a stale version is a conflict", result.status === 409, show(result));
-
-const racers = await Promise.all(
-  ["A", "B"].map((tag) => admin.post("/api/records", { collection: "customers", id: customerId, data: { ...customer, contact: `Racer ${tag}` }, expectedVersion: 2 })),
-);
-check("two simultaneous edits: exactly one wins", racers.map((r) => r.status).sort().join(",") === "200,409", racers.map((r) => r.status).join(","));
-
-result = await admin.post("/api/records", { collection: "customers", id: randomUUID(), data: { ...customer, notes: "x".repeat(400_000) }, expectedVersion: null });
-check("oversized request is refused", result.status === 413, String(result.status));
-
-result = await admin.post("/api/records", { collection: "customers", id: randomUUID(), data: customer, expectedVersion: null }, { Origin: "https://evil.example" });
+result = await put(admin, { expectedVersion: 4, patch: { users: [] } });
+check("an unknown list is refused", result.status === 400 && result.data?.error === "unknown-collection", show(result));
+result = await put(admin, { expectedVersion: 4, patch: { customers: [{ company: "No id" }] } });
+check("an entry without an id is refused", result.status === 400, show(result));
+result = await put(admin, { expectedVersion: 4, patch: { customers: [customerA, customerA] } });
+check("a repeated id is refused", result.status === 400 && result.data?.error === "duplicate-id", show(result));
+result = await put(admin, { expectedVersion: 4, patch: { customers: "everything" } });
+check("a list that is not a list is refused", result.status === 400, show(result));
+result = await put(admin, { expectedVersion: 4, patch: {} });
+check("an empty save is refused", result.status === 400, show(result));
+result = await put(admin, { expectedVersion: 4, patch: { seedDay: "2026-01-01" } });
+check("the sample-data marker cannot be set by a normal save", result.status === 400, show(result));
+result = await put(admin, { patch: { customers: [] } });
+check("a save without a version is refused", result.status === 400 && result.data?.error === "invalid-version", show(result));
+result = await put(admin, { expectedVersion: 4, patch: { customers: [{ id: "big", notes: "x".repeat(4_100_000) }] } });
+check("an oversized save is refused", result.status === 413, String(result.status));
+result = await put(admin, { expectedVersion: 4, patch: { customers: [] } }, { Origin: "https://evil.example" });
 check("cross-site write is refused even with a valid session", result.status === 403 && result.data?.error === "forbidden-origin", show(result));
-
-result = await admin.post("/api/records", { collection: "customers", id: randomUUID(), data: { ...customer, company: "Same Origin Ltd" }, expectedVersion: null }, { Origin: BASE });
-check("same-origin write is accepted", result.status === 200, show(result));
-
-// --- enquiries (deals)
-const dealId = randomUUID();
-const deal = { title: "Weekly JHB to CPT pallets", customerId, service: "dedicated-transport", status: "enquiry", notes: "" };
-result = await admin.post("/api/records", { collection: "deals", id: randomUUID(), data: { ...deal, customerId: randomUUID() }, expectedVersion: null });
-check("enquiry for an unknown customer is refused", result.status === 422 && Boolean(result.data?.fields?.customerId), show(result));
-result = await admin.post("/api/records", { collection: "deals", id: randomUUID(), data: { ...deal, service: "teleportation" }, expectedVersion: null });
-check("enquiry with an unknown service is refused", result.status === 422, show(result));
-result = await admin.post("/api/records", { collection: "deals", id: dealId, data: deal, expectedVersion: null });
-check("enquiry is created", result.status === 200 && result.data?.record?.version === 1, show(result));
-result = await admin.post("/api/records", { collection: "deals", id: dealId, data: { ...deal, status: "quoted" }, expectedVersion: 1 });
-check("enquiry status can be changed", result.status === 200 && result.data?.record?.data?.status === "quoted", show(result));
-
-result = await admin.call("/api/records?collection=customers");
-const liveCustomer = result.data.records.find((record) => record.id === customerId);
-check("customer list returns the saved customer", Boolean(liveCustomer) && result.data.records.length === 2, show(result));
-result = await admin.call("/api/records?collection=customers&limit=1");
-check("paging reports that more records exist", result.status === 200 && result.data?.records?.length === 1 && result.data?.hasMore === true, show(result));
-result = await admin.call("/api/records?collection=customers&limit=1&offset=1");
-check("the last page reports no more records", result.status === 200 && result.data?.records?.length === 1 && result.data?.hasMore === false, show(result));
-
-result = await admin.call("/api/records", { method: "DELETE", body: { collection: "customers", id: customerId, expectedVersion: liveCustomer.version } });
-check("a customer with enquiries cannot be deleted", result.status === 409 && result.data?.error === "in-use", show(result));
-result = await admin.call("/api/records", { method: "DELETE", body: { collection: "deals", id: dealId, expectedVersion: 1 } });
-check("deleting from a stale version is a conflict", result.status === 409, show(result));
-result = await admin.call("/api/records", { method: "DELETE", body: { collection: "deals", id: dealId, expectedVersion: 2 } });
-check("enquiry is deleted", result.status === 204, show(result));
-result = await admin.call("/api/records", { method: "DELETE", body: { collection: "customers", id: customerId, expectedVersion: liveCustomer.version } });
-check("customer is deleted once it has no enquiries", result.status === 204, show(result));
-
-result = await admin.call("/api/records?collection=customers&limit=5000");
-check("oversized page is refused", result.status === 400, show(result));
+result = await put(admin, { expectedVersion: 4, patch: { activity: [{ id: "a1", text: "same origin" }] } }, { Origin: new URL(BASE).origin });
+check("same-origin write is accepted", result.status === 200 && result.data?.version === 5, show(result));
+result = await admin.call("/api/state");
+check("refused saves changed nothing", result.data?.version === 5 && result.data?.data?.customers?.length === 1 && result.data?.data?.deals?.length === 1, show(result));
 
 // --- website intake
 const enquiryId = randomUUID();
@@ -231,14 +218,37 @@ result = await member.call("/api/users");
 check("team member cannot list the team", result.status === 403 && result.data?.error === "forbidden", show(result));
 result = await member.post("/api/users", { name: "Sneaky", email: "sneaky@example.com", role: "admin", password: memberTemp });
 check("team member cannot create accounts", result.status === 403, show(result));
-result = await member.call("/api/records?collection=customers");
-check("team member can read records", result.status === 200, show(result));
+result = await member.call("/api/state");
+check("team member can read the workspace", result.status === 200 && result.data?.data?.customers?.length === 1, show(result));
+const memberVersion = result.data.version;
+result = await put(member, { expectedVersion: memberVersion, patch: { events: [{ id: "e1", title: "Call back" }] } });
+check("team member can save", result.status === 200, show(result));
+result = await member.post("/api/auth/profile", { name: "  Team Member Renamed  " });
+check("team member can change their own display name", result.status === 200 && result.data?.user?.name === "Team Member Renamed", show(result));
+result = await member.post("/api/auth/profile", { name: "   " });
+check("an empty display name is refused", result.status === 422 && Boolean(result.data?.fields?.name), show(result));
+result = await anonymous.post("/api/auth/profile", { name: "Nobody" });
+check("anonymous rename is refused", result.status === 401, show(result));
+result = await member.call("/api/team");
+check("team member sees names but no email addresses", result.status === 200 && result.data?.team?.length === 2 && result.data.team.some((m) => m.name === "Team Member Renamed") && !JSON.stringify(result.data).includes("@"), show(result));
+result = await member.post("/api/state/reset", { expectedVersion: memberVersion + 1, data: {} });
+check("team member cannot replace the workspace", result.status === 403 && result.data?.error === "forbidden", show(result));
+result = await admin.post("/api/state/reset", { expectedVersion: memberVersion, data: {} });
+check("a reset from a stale copy is a conflict", result.status === 409, show(result));
+result = await admin.post("/api/state/reset", { expectedVersion: memberVersion + 1, data: { seedDay: "2026-12-13", customers: [{ id: "s1", company: "Sample Co" }] } });
+check("admin loads sample data", result.status === 200, show(result));
+result = await admin.call("/api/state");
+check("sample data replaced everything", result.data?.data?.seedDay === "2026-12-13" && result.data?.data?.customers?.[0]?.id === "s1" && result.data?.data?.deals?.length === 0, show(result));
+result = await admin.post("/api/state/reset", { expectedVersion: result.data.version, data: {} });
+check("admin clears the workspace", result.status === 200, show(result));
+result = await admin.call("/api/state");
+check("the workspace is empty again", result.data?.data?.seedDay === "" && result.data?.data?.customers?.length === 0, show(result));
 
 result = await admin.call("/api/users", { method: "PATCH", body: { id: adminId, action: "set-active", active: false } });
 check("admin cannot deactivate their own account", result.status === 409 && result.data?.error === "self", show(result));
 result = await admin.call("/api/users", { method: "PATCH", body: { id: memberId, action: "set-active", active: false } });
 check("admin deactivates the team member", result.status === 200 && result.data?.user?.active === false, show(result));
-result = await member.call("/api/records?collection=customers");
+result = await member.call("/api/state");
 check("a deactivated member loses access immediately", result.status === 401, show(result));
 result = await new Client().post("/api/auth/login", { email: memberEmail, password: memberOwn });
 check("a deactivated member cannot sign in", result.status === 401, show(result));
@@ -261,7 +271,7 @@ result = await admin.post("/api/auth/logout", {});
 check("sign-out succeeds", result.status === 200, show(result));
 const replay = new Client();
 replay.cookie = stolen;
-result = await replay.call("/api/records?collection=customers");
+result = await replay.call("/api/state");
 check("a signed-out session cookie is dead", result.status === 401, show(result));
 result = await secondDevice.call("/api/auth/me");
 check("signing out one device leaves the other signed in", result.data?.user?.email === ADMIN_EMAIL.toLowerCase(), show(result));

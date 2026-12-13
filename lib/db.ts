@@ -77,6 +77,23 @@ const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       create index crm_website_enquiries_created_idx on crm_website_enquiries (created_at desc);
     `,
   },
+  {
+    id: 2,
+    name: "workspace",
+    sql: `
+      -- The CRM screens work on one shared workspace: pipeline, customers, jobs, invoices,
+      -- schedule, outreach and the activity feed. "version" goes up by one on every save, so
+      -- a save made from a stale copy is refused instead of overwriting a colleague's change.
+      create table crm_workspace (
+        id smallint primary key check (id = 1),
+        data jsonb not null check (jsonb_typeof(data) = 'object'),
+        version bigint not null default 1 check (version > 0),
+        updated_at timestamptz not null default now(),
+        updated_by uuid references crm_users(id)
+      );
+      insert into crm_workspace (id, data) values (1, '{}'::jsonb);
+    `,
+  },
 ];
 
 function sslOption(url: string) {
