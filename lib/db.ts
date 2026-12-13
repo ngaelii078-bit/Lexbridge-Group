@@ -94,6 +94,17 @@ const MIGRATIONS: { id: number; name: string; sql: string }[] = [
       insert into crm_workspace (id, data) values (1, '{}'::jsonb);
     `,
   },
+  {
+    id: 3,
+    name: "settings",
+    sql: `
+      create table crm_settings (
+        key text primary key check (length(key) between 1 and 64),
+        value text not null check (length(value) <= 400),
+        updated_at timestamptz not null default now()
+      );
+    `,
+  },
 ];
 
 function sslOption(url: string) {
@@ -123,23 +134,74 @@ function createPool(): Pool {
   return pool;
 }
 
-async function bootstrapAdmin(client: PoolClient) {
-  const existing = await client.query<{ n: string }>("select count(*) as n from crm_users");
-  if (Number(existing.rows[0].n) > 0) return;
+/** ADMIN_EMAIL and ADMIN_PASSWORD, or null (with the reason logged) when they cannot be used. */
+function adminFromEnvironment(purpose: string): { email: string; password: string } | null {
   const email = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD ?? "";
   if (!email || !password) {
-    console.warn("No users exist. Set ADMIN_EMAIL and ADMIN_PASSWORD, then restart, to create the first administrator.");
-    return;
+    console.warn(`Set ADMIN_EMAIL and ADMIN_PASSWORD, then restart, to ${purpose}.`);
+    return null;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-    console.error("ADMIN_EMAIL is not a valid email address; no administrator was created.");
-    return;
+    console.error(`ADMIN_EMAIL is not a valid email address; could not ${purpose}.`);
+    return null;
   }
   if (password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) {
-    console.error(`ADMIN_PASSWORD must be ${PASSWORD_MIN} to ${PASSWORD_MAX} characters; no administrator was created.`);
+    console.error(`ADMIN_PASSWORD must be ${PASSWORD_MIN} to ${PASSWORD_MAX} characters; could not ${purpose}.`);
+    return null;
+  }
+  return { email, password };
+}
+
+/**
+ * Recovery for an administrator who cannot sign in. Setting ADMIN_RESET to a value that has
+ * not been used before makes ADMIN_EMAIL an active administrator with ADMIN_PASSWORD as a
+ * temporary password (replaced at next sign-in) and signs that account out everywhere.
+ * Each value is applied once: restarting with the same value changes nothing. Only someone
+ * who controls the server's environment can do this, and they control the database already.
+ */
+async function recoverAdmin(client: PoolClient) {
+  const request = (process.env.ADMIN_RESET ?? "").trim();
+  if (!request) return;
+  if (request.length > 200) {
+    console.error("ADMIN_RESET is too long (200 characters at most); nothing was reset.");
     return;
   }
+  const applied = await client.query<{ value: string }>("select value from crm_settings where key = 'admin_reset'");
+  if (applied.rows[0]?.value === request) return;
+  const admin = adminFromEnvironment("reset the administrator");
+  if (!admin) return;
+  const hash = await hashPassword(admin.password);
+  await client.query("begin");
+  try {
+    const user = await client.query<{ id: string }>(
+      `insert into crm_users (email, name, password_hash, role, active, must_change_password)
+       values ($1, 'Administrator', $2, 'admin', true, true)
+       on conflict (email) do update
+         set password_hash = excluded.password_hash, role = 'admin', active = true, must_change_password = true, updated_at = now()
+       returning id`,
+      [admin.email, hash],
+    );
+    await client.query("delete from crm_sessions where user_id = $1", [user.rows[0].id]);
+    await client.query("delete from crm_login_attempts where key = $1", [`email:${admin.email}`]);
+    await client.query(
+      "insert into crm_settings (key, value) values ('admin_reset', $1) on conflict (key) do update set value = excluded.value, updated_at = now()",
+      [request],
+    );
+    await client.query("commit");
+    console.log("ADMIN_RESET applied: the ADMIN_EMAIL account is an administrator with a temporary password.");
+  } catch (error) {
+    await client.query("rollback");
+    throw error;
+  }
+}
+
+async function bootstrapAdmin(client: PoolClient) {
+  const existing = await client.query<{ n: string }>("select count(*) as n from crm_users");
+  if (Number(existing.rows[0].n) > 0) return;
+  const admin = adminFromEnvironment("create the first administrator");
+  if (!admin) return;
+  const { email, password } = admin;
   await client.query(
     "insert into crm_users (email, name, password_hash, role, must_change_password) values ($1, $2, $3, 'admin', true) on conflict do nothing",
     [email, "Administrator", await hashPassword(password)],
@@ -170,6 +232,7 @@ async function setUp(pool: Pool) {
         }
       }
       await bootstrapAdmin(client);
+      await recoverAdmin(client);
     } finally {
       await client.query("select pg_advisory_unlock($1)", [SETUP_LOCK]);
     }
