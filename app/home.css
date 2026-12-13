@@ -12,7 +12,6 @@
 .hero-copy h1 { max-width: 12em; }
 .hero-sub { max-width: 30rem; }
 .hero-copy .btn { flex: 1 1 100%; }
-.hero-fact { max-width: 30rem; padding-right: var(--s5); color: var(--haze); }
 @media (min-width: 30rem) { .hero-copy .btn { flex: 0 1 auto; } }
 @media (min-width: 62rem) {
   .hero { align-items: center; }
@@ -21,8 +20,38 @@
   .hero-scene::after { background: var(--hero-scrim); }
   .hero-inner { gap: var(--s4); padding-block: var(--s4); }
   .hero-copy { gap: var(--s3); }
-  .hero-fact { padding-right: 0; }
 }
+
+/* ---- Four proofs, straddling the foot of the hero ---- */
+.proof { position: relative; z-index: 1; margin: var(--s4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--gold-line); background: var(--plate); }
+.proof li { display: grid; grid-template-columns: auto 1fr; gap: var(--s1h); align-items: start; padding: var(--s3) var(--s2); border-top: 1px solid var(--rule); }
+.proof li:nth-child(-n + 2) { border-top: 0; }
+.proof li:nth-child(even) { border-left: 1px solid var(--rule); }
+.proof svg { width: 1.75rem; height: 1.75rem; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.proof .proof-dot { fill: currentColor; stroke: none; }
+.proof p { display: grid; gap: var(--s0); }
+.proof strong { font-family: var(--font-display), serif; font-weight: 400; font-size: var(--t-body); line-height: 1.2; }
+@media (min-width: 62rem) {
+  .proof { grid-template-columns: repeat(4, 1fr); margin-top: calc(var(--s4) * -1); }
+  .proof li { padding: var(--s3); border-top: 0; }
+  .proof li + li { border-left: 1px solid var(--rule); }
+}
+
+/* ---- Six solutions ---- */
+.offer-head { max-width: 44rem; margin-inline: auto; text-align: center; }
+.offer-grid { margin: var(--s5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
+.offer-card { height: 100%; display: grid; grid-template-columns: 3rem 1fr; gap: var(--s1) var(--s2); align-content: start; padding: var(--s3) var(--s2); border: 1px solid var(--rule); background: var(--plate); text-decoration: none; transition: border-color var(--micro) var(--ease), transform var(--micro) var(--ease); }
+.offer-card:hover { border-color: var(--gold); transform: translateY(calc(var(--s0) * -1)); }
+.offer-card svg { grid-row: 1 / span 3; width: 3rem; height: 3rem; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.offer-card h3 { font-size: var(--t-body); line-height: 1.2; }
+.offer-more { color: var(--gold); }
+@media (min-width: 30rem) {
+  .offer-grid { grid-template-columns: 1fr 1fr; }
+  .offer-card { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; justify-items: center; text-align: center; gap: var(--s1h); }
+  .offer-card svg { grid-row: auto; margin-bottom: var(--s1); }
+}
+@media (min-width: 48rem) { .offer-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 80rem) { .offer-grid { grid-template-columns: repeat(6, 1fr); } }
 
 /* ---- The LexBridge circle: work moving to and from one centre ---- */
 .bridge { align-items: center; }
@@ -133,12 +162,3 @@
 .standing dt span + span { font-size: var(--t-h3); font-style: italic; }
 @media (min-width: 40rem) { .standing { grid-template-columns: 1fr 1fr; } }
 
-/* ---- Solutions ---- */
-.catalogue { margin-top: var(--s5); border-top: 1px solid var(--gold-line); display: grid; column-gap: var(--s6); }
-@media (min-width: 62rem) { .catalogue { grid-template-columns: 1fr 1fr; } }
-.catalogue li { border-bottom: 1px solid var(--rule); }
-.catalogue a { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s0) var(--s2); align-items: baseline; padding-block: var(--s3); text-decoration: none; transition: transform var(--micro) var(--ease); }
-.catalogue a:hover { transform: translateX(var(--s1)); }
-.catalogue-name { font-family: var(--font-display), serif; font-size: var(--t-h3); line-height: 1.2; }
-.catalogue-go { color: var(--gold); }
-.catalogue-sum { grid-column: 2 / 3; }
