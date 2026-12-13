@@ -112,7 +112,7 @@ export default function Home() {
         </ul>
       </div>
 
-      <section className="section" id="solutions" aria-labelledby="solutions-heading">
+      <section className="section offer" id="solutions" aria-labelledby="solutions-heading">
         <div className="wrap">
           <Reveal className="stack offer-head">
             <p className="label">Our solutions</p>
