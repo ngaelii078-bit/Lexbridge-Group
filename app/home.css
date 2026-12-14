@@ -1,27 +1,29 @@
 /* Home page only. Every colour, size and timing comes from theme.css. */
 
-/* ---- The hero: the freight scene in motion, graded to black and gold, running up behind the header ---- */
-.hero { position: relative; isolation: isolate; margin-top: calc(var(--header) * -1); padding-top: var(--header); min-height: 100svh; display: grid; align-items: end; overflow: clip; }
-.hero-scene { position: absolute; inset: 0; z-index: -1; background: var(--night); }
-.hero-video { display: block; width: 100%; height: 58%; object-fit: cover; object-position: 50% 95%; filter: var(--video-grade); }
-.hero-scene::before, .hero-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.hero-scene::before { z-index: 1; bottom: 42%; background: var(--video-tint); mix-blend-mode: multiply; }
-.hero-scene::after { z-index: 2; background: var(--hero-scrim-narrow); }
-.hero-inner { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s3); }
+/* ---- The hero: the client's picture (world map, aircraft, ship and truck), running up behind the header ---- */
+.hero { position: relative; isolation: isolate; margin-top: calc(var(--header) * -1); padding-top: var(--header); overflow: clip; background: var(--night); }
+.hero-scene { position: relative; z-index: -1; margin-top: calc(var(--s2) * -1); aspect-ratio: 2400 / 1492; max-height: 62svh; width: 100%; overflow: clip; }
+.hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 70%; }
+.hero-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--art-fade-narrow); }
+.hero-inner { display: grid; gap: var(--s3); padding-block: var(--s2) var(--s3); }
 .hero-copy { display: grid; gap: var(--s2); justify-items: start; }
 .hero-copy h1 { max-width: 12em; }
 .hero-sub { max-width: 35.5rem; font-size: 1.0625rem; line-height: 1.65; }
 .hero-copy .btn { flex: 1 1 100%; }
 @media (min-width: 30rem) { .hero-copy .btn { flex: 0 1 auto; } }
 @media (min-width: 62rem) {
-  .hero { align-items: start; min-height: 0; }
-  .hero-video { height: 100%; object-position: 50% 62%; }
-  .hero-scene::before { bottom: 0; }
-  .hero-scene::after { background: var(--hero-scrim); }
-  .hero-inner { padding-block: var(--s5) calc(var(--proof-h) + var(--s4) + var(--s4)); }
+  .hero-inner { padding-block: var(--s3) calc(var(--proof-h) + var(--s4) + var(--s4)); }
   .hero-copy { gap: var(--s3); }
   .hero-copy h1 { white-space: nowrap; max-width: none; }
   .hero-copy .actions { margin-top: var(--s1); }
+}
+/* Wide screens: the picture sits to the right of the words, its foot resting on the proof strip. */
+@media (min-width: 75rem) {
+  .hero-scene { position: absolute; right: 0; bottom: calc(var(--proof-h) + var(--s4) - var(--s3h)); margin: 0; width: min(59vw, 57rem); max-height: none; }
+  .hero-art { object-position: 50% 50%; }
+  .hero-scene::after { background: var(--art-fade); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hero-scrim); }
+  .hero-inner { padding-top: var(--s5); }
 }
 
 /* ---- Four proofs, sitting in the foot of the hero ---- */
@@ -64,6 +66,17 @@
 @media (min-width: 36rem) { .offer-grid { --cols: 3; } }
 @media (min-width: 52rem) { .offer-grid { --cols: 4; } }
 @media (min-width: 75rem) { .offer-grid { --cols: 7; } .offer-card h3 { max-width: 8.5em; } }
+
+/* ---- The freight scene in motion, graded to black and gold ---- */
+.motion { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: end; min-height: clamp(26rem, 72svh, 44rem); border-block: 1px solid var(--rule); }
+.motion-scene { position: absolute; inset: 0; z-index: -1; background: var(--night); }
+.freight-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: var(--video-grade); }
+.motion-scene::before, .motion-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.motion-scene::before { z-index: 1; background: var(--video-tint); mix-blend-mode: multiply; }
+.motion-scene::after { z-index: 2; background: var(--video-scrim); }
+.motion-inner { padding-block: var(--s6) var(--s5); }
+.motion-copy { max-width: 38rem; }
+.motion-copy > * + * { margin-top: var(--s2); }
 
 /* ---- The LexBridge circle: work moving to and from one centre ---- */
 .bridge { align-items: center; }

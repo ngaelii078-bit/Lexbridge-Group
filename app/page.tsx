@@ -91,7 +91,9 @@ export default function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="home-heading">
-        <div className="hero-scene" aria-hidden="true"><BackgroundVideo /></div>
+        <div className="hero-scene" aria-hidden="true">
+          <Image className="hero-art" src="/hero/world-freight.webp" alt="" width={2400} height={1492} sizes="(min-width: 75rem) 59vw, 100vw" preload />
+        </div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="label">Logistics intelligence. Real relationships. Real results.</p>
@@ -135,6 +137,17 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="motion" aria-labelledby="motion-heading">
+        <div className="motion-scene" aria-hidden="true"><BackgroundVideo /></div>
+        <div className="wrap motion-inner">
+          <Reveal className="stack motion-copy">
+            <p className="label">Logistics in motion</p>
+            <h2 id="motion-heading">Every shipment, moving through one relationship<span className="dot">.</span></h2>
+            <p className="muted">Courier, freight, customs and transport, coordinated for you through one experienced point of contact.</p>
+          </Reveal>
         </div>
       </section>
 
