@@ -22,10 +22,7 @@ export default function Footer() {
         </div>
         <div className="site-foot-details">
           <div className="site-foot-about">
-            <p className="site-foot-brand">
-              <Image src="/brand/lion-gold.webp" alt="" width={164} height={192} />
-              {site.name}
-            </p>
+            <p className="site-foot-brand"><Image src="/brand/lexbridge-lion-tagline.webp" alt={`${site.name}. Trusted relationships. Smarter logistics.`} width={1015} height={300} sizes="340px" /></p>
             <p>{site.line}</p>
           </div>
           <div className="site-foot-links">

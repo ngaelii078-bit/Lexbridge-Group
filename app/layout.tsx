@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Albert_Sans, IM_Fell_Double_Pica, IM_Fell_English_SC } from "next/font/google";
+import { Albert_Sans, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -8,8 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = IM_Fell_Double_Pica({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
-const label = IM_Fell_English_SC({ subsets: ["latin"], weight: "400", variable: "--font-label", display: "swap" });
+const display = Outfit({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const text = Albert_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
   robots: process.env.NEXT_PUBLIC_SITE_URL ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1030" };
+export const viewport: Viewport = { themeColor: "#0a0b0d" };
 
 const ld = {
   "@context": "https://schema.org",
@@ -36,7 +35,7 @@ const ld = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-ZA" className={`${display.variable} ${label.variable} ${text.variable}`}>
+    <html lang="en-ZA" className={`${display.variable} ${text.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <SmoothScroll>

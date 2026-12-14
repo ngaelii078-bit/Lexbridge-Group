@@ -1,34 +1,48 @@
-/* Leo. Night indigo, vellum and one gold. Every value on the site is declared here. */
+/* Black and gold, to the client's mockup of 14 December 2026. Every value on the site is declared here. */
 :root {
-  --night: #0b1030;
-  --deep: #070a20;
-  --plate: #10173d;
-  --vellum: #ede4cf;
-  --haze: #a3a9c9;
-  --gold: #d4af5a;
+  --night: #0a0b0d;
+  --deep: #060708;
+  --plate: #121316;
+  --vellum: #ffffff;
+  --haze: #b9bcc4;
+  --gold: #cda65c;
+  --gold-hi: #e3c384;
+  --gold-lo: #b88e46;
+  --ink: #14110a;
 
-  --gold-line: rgb(212 175 90 / 0.28);
-  --rule: rgb(237 228 207 / 0.14);
-  --rule-strong: rgb(237 228 207 / 0.42);
-  --wash: rgb(237 228 207 / 0.07);
-  /* The only gradient: it keeps the one line over a photograph readable. */
-  --scrim: linear-gradient(to top, rgb(7 10 32 / 0.94) 0%, rgb(7 10 32 / 0.62) 30%, rgb(7 10 32 / 0) 64%);
-  --video-grade: saturate(0.6) contrast(1.12) brightness(0.92);
-  --video-tint: #3c4ea4;
-  --hero-scrim: linear-gradient(90deg, rgb(11 16 48 / 0.95) 0%, rgb(11 16 48 / 0.82) 34%, rgb(11 16 48 / 0.28) 62%, rgb(11 16 48 / 0) 82%), linear-gradient(to top, rgb(11 16 48 / 0.85) 0%, rgb(11 16 48 / 0) 26%);
-  --hero-scrim-narrow: linear-gradient(to top, rgb(11 16 48) 0%, rgb(11 16 48) 44%, rgb(11 16 48 / 0.6) 62%, rgb(11 16 48 / 0) 84%);
+  --gold-line: rgb(205 166 92 / 0.3);
+  --rule: rgb(255 255 255 / 0.1);
+  --rule-strong: rgb(255 255 255 / 0.42);
+  --wash: rgb(255 255 255 / 0.06);
+  --head: rgb(10 11 13 / 0.82);
+  --card: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0.015) 100%);
+  --card-solid: rgb(17 18 21 / 0.9);
+  --metal: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 52%, var(--gold-lo) 100%);
+  /* Keeps the one line over a photograph readable. */
+  --scrim: linear-gradient(to top, rgb(6 7 8 / 0.94) 0%, rgb(6 7 8 / 0.62) 30%, rgb(6 7 8 / 0) 64%);
+  --video-grade: grayscale(1) contrast(1.2) brightness(0.72);
+  --video-tint: #dcbb7c;
+  --hero-scrim: linear-gradient(90deg, rgb(10 11 13 / 0.97) 0%, rgb(10 11 13 / 0.86) 34%, rgb(10 11 13 / 0.3) 62%, rgb(10 11 13 / 0.08) 100%), linear-gradient(to top, rgb(10 11 13) 0%, rgb(10 11 13 / 0.7) 16%, rgb(10 11 13 / 0) 40%), linear-gradient(to bottom, rgb(10 11 13 / 0.8) 0%, rgb(10 11 13 / 0) 24%);
+  --hero-scrim-narrow: linear-gradient(to top, rgb(10 11 13) 0%, rgb(10 11 13) 44%, rgb(10 11 13 / 0.6) 62%, rgb(10 11 13 / 0) 84%), linear-gradient(to bottom, rgb(10 11 13 / 0.8) 0%, rgb(10 11 13 / 0) 22%);
+  /* Light catching the edges of the solutions section. */
+  --glint: linear-gradient(128deg, rgb(255 255 255 / 0.035) 0%, rgb(255 255 255 / 0.035) 30%, rgb(255 255 255 / 0) 30.3%),
+    linear-gradient(128deg, rgb(205 166 92 / 0) 41.2%, rgb(227 195 132 / 0.75) 42%, rgb(205 166 92 / 0) 42.8%),
+    linear-gradient(128deg, rgb(205 166 92 / 0) 53.4%, rgb(205 166 92 / 0.4) 54%, rgb(205 166 92 / 0) 54.6%);
+  --glint-fade: linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0) 70%, rgb(0 0 0) 100%);
 
-  --radius: 0;
+  --radius: 0.375rem;
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
   --micro: 0.3s;
   --slow: 1.2s;
   --drift: 300s;
 
-  --t-display: clamp(2.5rem, 4.7vw, 4.6rem);
-  --t-h2: clamp(1.9rem, 3.3vw, 3.2rem);
-  --t-h3: clamp(1.3rem, 1.7vw, 1.6rem);
+  --t-display: clamp(2.35rem, 4.4vw, 4.4rem);
+  --t-h2: clamp(1.75rem, 2.7vw, 2.75rem);
+  --t-h3: clamp(1.2rem, 1.5vw, 1.45rem);
   --t-body: clamp(1.0625rem, 1.1vw, 1.1875rem);
   --t-small: 0.9375rem;
+  --t-label: 0.8125rem;
+  --track: 0.14em;
 
   --s0: 0.25rem;
   --s1: 0.5rem;
@@ -40,8 +54,10 @@
   --s5: 4.5rem;
   --s6: 7rem;
   --section: clamp(4.5rem, 8vw, 7rem);
-  --gutter: clamp(1.25rem, 4.4vw, 4.5rem);
+  --gutter: clamp(1.25rem, 5.7vw, 5.5rem);
   --measure: 36rem;
-  --page: 88rem;
-  --header: 4.5rem;
+  --page: 96rem;
+  --header: 4.75rem;
+  --proof-h: 8.25rem;
 }
+@media (min-width: 62rem) { :root { --header: 6rem; } }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Count from "@/components/Count";
 import BackgroundVideo from "@/components/BackgroundVideo";
+import { CalendarIcon, PhoneIcon } from "@/components/Icons";
 import Hub from "@/components/Hub";
 import LeoChart from "@/components/LeoChart";
 import Reveal from "@/components/Reveal";
@@ -43,30 +44,31 @@ const reasons = [
 
 const aeo = ["Faster cargo clearance", "Fewer inspections", "Priority during disruptions", "Simplified processes"];
 
-// The four proofs and six solutions the client asked to keep from the earlier home page.
+// The four proofs and seven solutions, worded as in the client's mockup of 14 December 2026.
 const proof = [
-  { icon: "trust", title: "Trusted partnerships", text: "Nearly 20 years of industry relationships." },
-  { icon: "advantage", title: "Commercial advantage", text: "Buying power built on consolidated volumes." },
-  { icon: "access", title: "Direct access", text: "Connected to operational specialists." },
-  { icon: "service", title: "Personal service", text: "One relationship, built around your business." },
+  { icon: "trust", title: "Trusted Relationships", text: "Years of proven partnerships with reliable logistics providers." },
+  { icon: "advantage", title: "Commercial Advantage", text: "Access competitive rates through our buying power." },
+  { icon: "service", title: "Personal Service", text: "One dedicated advisor who understands your business." },
+  { icon: "first", title: "Right Solution. First Time.", text: "We save you time by connecting you with the right solution." },
 ] as const;
 
 const solutions = [
-  { title: "Inbound freight", text: "Air and sea imports, coordinated from origin through customs and delivery into South Africa.", id: "international-freight", icon: "inbound" },
-  { title: "Outbound freight", text: "Export freight solutions connecting South African businesses to global destinations.", id: "international-freight", icon: "outbound" },
-  { title: "Customs clearing & forwarding", text: "Specialist support for customs clearance and the movement of imports and exports.", id: "customs", icon: "customs" },
-  { title: "International courier", text: "Documents and parcels moving across borders through established courier networks.", id: "international-courier", icon: "international" },
-  { title: "National courier", text: "Nationwide B2B, B2C and e-commerce deliveries, supported by an established network.", id: "nationwide-courier", icon: "national" },
-  { title: "Dedicated & specialist transport", text: "Transport solutions shaped around your business and its particular requirements.", id: "dedicated-transport", icon: "transport" },
+  { title: "National Courier", href: "/services#nationwide-courier", icon: "box" },
+  { title: "International Courier", href: "/services#international-courier", icon: "globe" },
+  { title: "Air Freight", href: "/services#international-freight", icon: "plane" },
+  { title: "Sea Freight", href: "/services#international-freight", icon: "ship" },
+  { title: "Customs Clearing", href: "/services#customs", icon: "customs" },
+  { title: "Dedicated Transport", href: "/services#dedicated-transport", icon: "truck" },
+  { title: "Logistics Advisory", href: "/strategic-value-assessment", icon: "advisor" },
 ] as const;
 
 function ProofIcon({ type }: { type: (typeof proof)[number]["icon"] }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {type === "trust" && <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></>}
-      {type === "advantage" && <path d="M5 19 19 5M9 5h10v10" />}
-      {type === "access" && <><circle cx="12" cy="12" r="9" /><circle className="proof-dot" cx="12" cy="12" r="3" /></>}
-      {type === "service" && <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />}
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      {type === "trust" && <><circle cx="24" cy="15" r="6" /><path d="M12 38c0-7 5.4-11.5 12-11.5S36 31 36 38" /><circle cx="9.5" cy="19" r="4.2" /><path d="M2 35c0-5 3.2-8.4 7.6-8.6" /><circle cx="38.5" cy="19" r="4.2" /><path d="M46 35c0-5-3.2-8.4-7.6-8.6" /><path d="M2 38h44" /></>}
+      {type === "advantage" && <><path d="M24.5 5H42v17.5L22 42.5 5.5 26 24.5 5Z" transform="rotate(8 24 24)" /><circle cx="34" cy="14" r="2.6" /><path d="m17 27 9-9M17.5 20.500h.1M25.5 27.500h.1" /></>}
+      {type === "service" && <><circle cx="24" cy="15" r="8" /><path d="M16.5 12.500c3.5 1 8.5 0 11-3 1 2 2.5 3 4 3.5" /><path d="M7 43c0-9.5 7.6-15 17-15s17 5.5 17 15H7Z" /></>}
+      {type === "first" && <><circle cx="28" cy="24" r="15" /><path d="M28 14.500V24l6.5 5" /><path d="M3 15h8M1 24h8M3 33h8" /></>}
     </svg>
   );
 }
@@ -74,11 +76,13 @@ function ProofIcon({ type }: { type: (typeof proof)[number]["icon"] }) {
 function SolutionIcon({ type }: { type: (typeof solutions)[number]["icon"] }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      {type === "inbound" && <><path d="M7 28 32 16l25 12v25H7V28Z M12 29h40M15 34v14m8-14v14m9-14v14m9-14v14m8-14v14" /><circle cx="32" cy="11" r="4" /><path d="M32 15v2" /></>}
-      {type === "outbound" && <path d="M6 39h52l-7 12H15L6 39ZM17 39V26h29v13M25 26V15h13v11M30 15V9h5v6M5 55c4 3 7 3 11 0s7-3 11 0 7 3 11 0 7-3 11 0 7 3 10 0" />}
-      {type === "customs" && <><path d="M14 7h25l11 11v15M39 7v12h11M14 7v49h23M21 27h19M21 34h15M21 41h10" /><circle cx="45" cy="46" r="11" /><path d="m40 46 3 3 6-7" /></>}
-      {type === "international" && <><circle cx="28" cy="32" r="23" /><path d="M5 32h42M28 9c-8 7-11 15-11 23s3 16 11 23M28 9c6 5 9 11 10 17M28 55c5-5 8-10 9-16M9 20h31M9 44h29" /><path d="m33 34 19-10 6 1-15 14-1 7-4 3-1-8-6-3 2-4Z" /></>}
-      {(type === "national" || type === "transport") && <><path d="M8 17h30v29H8zM38 27h10l9 10v9H38V27ZM45 28v10h12" /><circle cx="19" cy="49" r="5" /><circle cx="48" cy="49" r="5" />{type === "national" && <path d="M4 25h15M2 32h14M5 39h9" />}</>}
+      {type === "box" && <><path d="M32 8 54 19v26L32 56 10 45V19L32 8Z" /><path d="M10 19 32 30l22-11M32 30v26" /><path d="m21 13.5 22 11v9" /><path d="M15 37l7 3.5" /></>}
+      {type === "globe" && <><circle cx="32" cy="32" r="23" /><path d="M9 32h46M32 9c-7 6-10.5 14-10.5 23S25 49 32 55M32 9c7 6 10.5 14 10.5 23S39 49 32 55M13 20h38M13 44h38" /></>}
+      {type === "plane" && <><path d="M6 36.5 14 34l9 3 9.5-3L20 14l5.5-1.500L45 30l10-3c3-1 5.5.5 6 2.500s-1 4-4 5L18 46.5 6 36.500Z" /><path d="M5 54c12-1 25-4 37-9" /></>}
+      {type === "ship" && <path d="M6 39h52l-7 12H15L6 39ZM17 39V26h29v13M25 26V15h13v11M30 15V9h5v6M5 57c4 3 7 3 11 0s7-3 11 0 7 3 11 0 7-3 11 0 7 3 10 0" />}
+      {type === "customs" && <><path d="M14 7h25l11 11v15M39 7v12h11M14 7v49h23M21 27h19M21 34h15M21 41h10" /><circle cx="45" cy="46" r="11" /><path d="m40 46 3.5 3.5 6.5-7" /></>}
+      {type === "truck" && <><path d="M6 17h32v29H6zM38 27h10l10 10v9H38V27ZM46 28v9h12" /><circle cx="18" cy="49" r="5" /><circle cx="48" cy="49" r="5" /></>}
+      {type === "advisor" && <><circle cx="28" cy="19" r="10" /><path d="M8 54c0-11 8.5-18.5 20-18.5 2.5 0 5 .4 7.2 1.1" /><circle cx="46" cy="46" r="10" /><path d="m41.5 46 3.2 3.2 6-6.4" /></>}
     </svg>
   );
 }
@@ -90,12 +94,15 @@ export default function Home() {
         <div className="hero-scene" aria-hidden="true"><BackgroundVideo /></div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="label">International freight. Customs clearance. Trusted partnerships.</p>
-            <h1 id="home-heading">One Relationship.<br />Every Logistics Solution.</h1>
-            <p className="hero-sub">The right logistics partners. Commercial advantage. Personal service. One dedicated relationship.</p>
+            <p className="label">Logistics intelligence. Real relationships. Real results.</p>
+            <h1 id="home-heading">One Relationship<span className="dot">.</span><br />Every Logistics Solution<span className="dot">.</span></h1>
+            <p className="hero-sub">
+              LexBridge Group is your single trusted logistics partner. We connect your business with carefully selected
+              providers, competitive rates and exceptional service, managed through one experienced point of contact.
+            </p>
             <p className="actions">
-              <Link className="btn btn-primary" href="/start#inquiry-form">Book a strategy session</Link>
-              <Link className="btn" href="/start#inquiry-form">Discuss your business requirements</Link>
+              <Link className="btn btn-primary" href="/start#inquiry-form"><CalendarIcon />Book a 15-minute strategy session</Link>
+              <Link className="btn" href="/start#inquiry-form"><PhoneIcon />Discuss your logistics</Link>
             </p>
           </div>
         </div>
@@ -106,7 +113,7 @@ export default function Home() {
           {proof.map((p) => (
             <li key={p.title}>
               <ProofIcon type={p.icon} />
-              <p><strong>{p.title}</strong><span className="small muted">{p.text}</span></p>
+              <p><strong>{p.title}</strong><span className="muted">{p.text}</span></p>
             </li>
           ))}
         </ul>
@@ -116,17 +123,14 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="stack offer-head">
             <p className="label">Our solutions</p>
-            <h2 id="solutions-heading">End-to-end freight &amp; logistics solutions.</h2>
-            <p className="muted">Specialist capabilities, brought together through one dedicated relationship.</p>
+            <h2 id="solutions-heading">End-to-End Logistics. Designed Around You<span className="dot">.</span></h2>
           </Reveal>
           <ul className="offer-grid">
             {solutions.map((item) => (
               <li key={item.title}>
-                <Link className="offer-card" href={`/services#${item.id}`}>
+                <Link className="offer-card" href={item.href}>
                   <SolutionIcon type={item.icon} />
                   <h3>{item.title}</h3>
-                  <p className="small muted">{item.text}</p>
-                  <span className="small offer-more">Explore solution <span aria-hidden="true">↗</span></span>
                 </Link>
               </li>
             ))}
