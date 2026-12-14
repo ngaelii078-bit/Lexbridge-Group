@@ -138,6 +138,10 @@
 .leo-tag a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .leo-tag-heart { display: grid; gap: var(--s0); justify-items: center; text-align: center; transform: translate(-50%, 0); font-size: clamp(1.125rem, 3.1cqw, 1.9rem); }
 .leo-tag-heart span { font-family: var(--font-text), sans-serif; font-weight: 400; font-size: clamp(0.8125rem, 1.6cqw, 1rem); letter-spacing: 0; text-transform: none; color: var(--vellum); }
+/* On a narrow chart the line under the name runs leftwards from the name's right edge, so it stays inside the plate. */
+@container (max-width: 34rem) {
+  .leo-tag-heart span { display: flex; justify-content: flex-end; width: 0; min-width: 100%; }
+}
 
 @media (min-width: 48rem) {
   .leo-line { stroke-width: 2.2; }

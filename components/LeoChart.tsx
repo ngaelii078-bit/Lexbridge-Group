@@ -86,7 +86,7 @@ export default function LeoChart() {
                 style={{ left: pct(s.tag.x, VIEW.w), top: pct(s.tag.y, VIEW.h) }}
               >
                 <Link href={s.href}>{s.label}</Link>
-                {s.id === "alpha" && <span>Regulus, the heart of the lion</span>}
+                {s.id === "alpha" && <span>Trusted relationships, smarter logistics</span>}
               </li>
             ))}
           </ul>
